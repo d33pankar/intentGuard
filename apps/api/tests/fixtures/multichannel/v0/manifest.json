@@ -1,0 +1,14 @@
+{
+  "case_label_rule": "wts-case-rule-1",
+  "label_rule": "wts-label-rule-1",
+  "provenance": {
+    "labels": "the labels each text and case was written for",
+    "source": "apps/api/tests/integration/test_fusion_runs.py",
+    "texts": "hand-written for the fusion run tests"
+  },
+  "provisional": true,
+  "seed": 20261123,
+  "split_rule": "by case, written by hand for the tests: 8 train, 5 val, 5 test cases",
+  "task": "multichannel",
+  "version": 0
+}

@@ -1,0 +1,188 @@
+[project]
+name = "intentguard-api"
+version = "0.1.0"
+description = "IntentGuard backend: Django + Django Ninja API, worker and management commands"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "django>=6.1,<6.2",
+  "django-ninja>=1.7.3,<2",
+  "django-allauth[headless]>=65.21,<66",
+  "django-unfold>=0.110,<1",
+  "procrastinate[django]>=3.10,<4",
+  "croniter>=6.2,<7",  # validates DISCOVERY_CRON; Procrastinate schedules with it
+  "psycopg[binary,pool]>=3.3,<4",
+  "pydantic[email]>=2.14,<3",
+  "pydantic-settings>=2.16,<3",
+  "structlog>=26.1,<27",
+  "django-structlog>=11,<12",
+  "uvicorn[standard]>=0.54,<1",
+  "whitenoise>=6.12,<7",
+  "httpx>=0.28,<1",
+  "cryptography>=50,<51",  # seals LLM provider credentials (core.secrets, ADR-0036)
+  "opentelemetry-sdk>=1.45,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.45,<2",
+  "opentelemetry-instrumentation-django>=0.66b1,<1",
+  "opentelemetry-instrumentation-psycopg>=0.66b1,<1",
+  "phonenumbers>=9.0.42",
+  "django-storages[s3]>=1.14.6",
+  "boto3>=1.43.122",
+  "scikit-learn>=1.9.1",
+  "numpy>=2.5.4",
+  "anthropic>=2.12,<3",
+  "google-genai>=3.6,<4",
+  "httpx2>=2.16,<3",
+]
+
+[project.optional-dependencies]
+ml = [
+    "huggingface-hub>=2.4.0",
+    "onnxruntime>=1.31.1",
+    "tokenizers>=0.23.3",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2,<10",
+  "pytest-django>=4.14,<5",
+  "pytest-cov>=7,<8",
+  "factory-boy>=3.3,<4",
+  "hypothesis>=6.170,<7",
+  "testcontainers[postgres]>=4.15,<5",
+  "moto[s3]>=5.2,<6",
+  "ruff>=0.17,<1",
+  "mypy>=2.4,<3",
+  "django-stubs[compatible-mypy]>=6.1,<7",
+  "import-linter>=2.15,<3",
+  "pre-commit>=4,<5",
+]
+# Training on the laptop (ADR-0031): installed only by `uv run --group train` (`just
+# train`), never by `just install`, CI or the image. Imported lazily inside
+# `intentguard.scoring.training`; the worker serves the result with onnxruntime.
+train = [
+  "torch==2.15.0",
+  "transformers==5.24.0",
+  "onnx==1.23.2",  # onnxruntime's int8 quantization reads and writes the graph with it
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/intentguard"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "ASYNC", "SIM", "RUF", "DJ", "S", "PL", "C4", "T20", "ERA", "PTH"]
+ignore = ["PLR0913", "PLR2004", "RUF012", "PLC0415"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR2004"]
+"manage.py" = ["T20"]
+# Endpoints take one positional parameter per query argument by design.
+"src/intentguard/*/api.py" = ["PLR0917"]
+# Typographic quotes and dashes are the subject of these files, not accidents.
+"src/intentguard/domain/text.py" = ["RUF001", "RUF002"]
+"tests/unit/test_text.py" = ["RUF001"]
+"tests/unit/test_signals.py" = ["RUF001"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["ninja.Query", "ninja.Path", "ninja.Body", "ninja.Form", "ninja.File", "ninja.Header", "ninja.Cookie"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["intentguard"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+plugins = ["mypy_django_plugin.main"]
+mypy_path = "src"
+files = ["src", "tests"]
+exclude = ["migrations/"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["allauth.*", "unfold.*", "procrastinate.*", "testcontainers.*", "factory.*", "whitenoise.*", "opentelemetry.*", "boto3.*", "botocore.*", "croniter.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["intentguard.*.migrations.*"]
+ignore_errors = true
+
+# django-unfold ships no stubs; admin classes must subclass its ModelAdmin.
+[[tool.mypy.overrides]]
+module = ["intentguard.*.admin"]
+disallow_subclassing_any = false
+disallow_any_generics = false
+
+# Django Ninja's Query/Path markers are generic in the stubs but used positionally.
+[[tool.mypy.overrides]]
+module = ["intentguard.*.api"]
+disallow_any_generics = false
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "onnxruntime.*"]
+ignore_missing_imports = true
+
+# The `train` group (ADR-0031) is installed on a laptop that trains and nowhere else:
+# its packages are typed as Any whether or not they are installed, so mypy says the same
+# in CI as on that laptop.
+[[tool.mypy.overrides]]
+module = ["torch.*", "transformers.*", "onnx.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.django-stubs]
+django_settings_module = "intentguard.config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "intentguard.config.settings.test"
+testpaths = ["tests"]
+addopts = "--reuse-db -ra --strict-markers --cov=intentguard --cov-report=term-missing --cov-fail-under=80"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["intentguard"]
+omit = ["*/migrations/*", "*/config/asgi.py", "*/config/wsgi.py", "*/config/settings/prod.py"]
+
+[tool.importlinter]
+root_package = "intentguard"
+include_external_packages = true
+exclude_type_checking_imports = true
+
+[[tool.importlinter.contracts]]
+name = "domain and scoring are framework-free"
+type = "forbidden"
+source_modules = ["intentguard.domain", "intentguard.scoring"]
+forbidden_modules = ["django", "ninja", "allauth", "procrastinate", "intentguard.core", "intentguard.accounts", "intentguard.audit", "intentguard.orgs", "intentguard.api", "intentguard.worker", "intentguard.config", "intentguard.datasets", "intentguard.reviews", "intentguard.exports", "intentguard.experiments"]
+
+[[tool.importlinter.contracts]]
+name = "api and worker sit on top of the slices"
+type = "layers"
+layers = ["intentguard.cli", "intentguard.api | intentguard.worker", "intentguard.exports | intentguard.reviews | intentguard.experiments", "intentguard.dashboard", "intentguard.decisions | intentguard.datasets", "intentguard.communications | intentguard.contacts", "intentguard.customers | intentguard.catalog", "intentguard.modelregistry", "intentguard.orgs", "intentguard.accounts", "intentguard.audit", "intentguard.core", "intentguard.scoring", "intentguard.domain"]
+
+[[tool.importlinter.contracts]]
+name = "model runtimes load only in the worker (ADR-0006)"
+type = "forbidden"
+source_modules = ["intentguard.api", "intentguard.config", "intentguard.core", "intentguard.audit", "intentguard.orgs", "intentguard.customers", "intentguard.catalog", "intentguard.communications", "intentguard.contacts", "intentguard.decisions", "intentguard.datasets", "intentguard.reviews", "intentguard.exports", "intentguard.experiments", "intentguard.dashboard", "intentguard.modelregistry", "intentguard.scoring.registry", "intentguard.scoring.pipeline", "intentguard.scoring.bundles", "intentguard.scoring.tfidf", "intentguard.scoring.keys", "intentguard.scoring.calibration"]
+forbidden_modules = ["sklearn", "onnxruntime", "torch", "transformers", "tokenizers", "onnx", "sentence_transformers", "setfit", "anthropic", "google"]
+# Lazy imports inside Scorer.load(): weights load when the worker warms, never at import time.
+# The tfidf family (ADR-0030) imports none of them, ever: its bundles are numbers in JSON.
+# A calibration is fitted by scikit-learn on the command line (`scoring.calibration_fit`,
+# lazily) and applied in plain arithmetic by `scoring.calibration` (ADR-0031). So is a
+# learned fusion (`scoring.fusion_fit`, lazily), applied by `domain.fusion` (slice 4.9).
+# The onnx_classifier family loads onnxruntime and tokenizers in Scorer.load(); training
+# (`scoring.training`, the `train` group, `manage.py train` only) imports its packages
+# inside the trainers, never at import time (ADR-0031).
+# The vendors' SDKs (slice 4.11, ADR-0036) are imported inside the calls of the two adapters
+# that use them (`scoring.llm.anthropic`, `scoring.llm.google`), never at import time; the
+# credential's test calls them in the API process too, so the contract holds the rest of the
+# code from importing them and ignores exactly those two lazy edges.
+ignore_imports = ["intentguard.scoring.baseline -> sklearn", "intentguard.scoring.zeroshot -> onnxruntime", "intentguard.scoring.zeroshot -> tokenizers", "intentguard.scoring.calibration_fit -> sklearn", "intentguard.scoring.fusion_fit -> sklearn", "intentguard.scoring.onnx_classifier -> onnxruntime", "intentguard.scoring.onnx_classifier -> tokenizers", "intentguard.scoring.training.tfidf -> sklearn", "intentguard.scoring.training.setfit -> sklearn", "intentguard.scoring.training.setfit -> torch", "intentguard.scoring.training.finetune -> torch", "intentguard.scoring.training.encoders -> torch", "intentguard.scoring.training.encoders -> transformers", "intentguard.scoring.training.encoders -> tokenizers", "intentguard.scoring.training.encoders -> onnxruntime", "intentguard.scoring.llm.anthropic -> anthropic", "intentguard.scoring.llm.google -> google"]

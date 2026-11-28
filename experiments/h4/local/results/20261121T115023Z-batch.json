@@ -1,0 +1,331 @@
+{
+  "experiment": "batch",
+  "configuration": {
+    "machine": {
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "memory_bytes": 17179869184
+    },
+    "docker": {
+      "server": "29.7.2",
+      "vm_cpus": "10",
+      "vm_memory_bytes": "8319504384"
+    },
+    "images": {
+      "api": "sha256:9b4aac4cdea481d522dc58099311ba268b93e7d69277ee1ff753bfbc95d6b454",
+      "worker": "sha256:21b11511fb416d07522a72fa12608d585a2aa41f59241e3dbd455c9bbc997892",
+      "web": "sha256:7da87c76d00c06e6e03336590b1c582bf32508bdbe44120a4871c4cd300281c9"
+    },
+    "commit": "0ab6840666253f8b1c659720e25b0727fb1495d4",
+    "uncommitted_changes": false,
+    "worker_concurrency": "4",
+    "worker_cpu_limit": "none (the Docker VM's CPUs)",
+    "telemetry": "true",
+    "worker_replicas": 1,
+    "model": "baseline",
+    "database": "postgres:18 in Compose"
+  },
+  "results": {
+    "batch_id": "01a1fdf1-14de-7037-8b9d-28e49623758f",
+    "records": 1000,
+    "status": "completed",
+    "upload_seconds": 0.235,
+    "end_to_end_seconds": 24.21,
+    "records_per_second": 41.3,
+    "all_records_settled_at_seconds": 24.61,
+    "outcomes": {
+      "pending": 0,
+      "created": 1000,
+      "duplicate": 0,
+      "rejected": 0,
+      "identity_conflict": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "scoring": {
+      "pending": 0,
+      "scored": 1000,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoring_latency_ms": {
+      "count": 1000,
+      "p50": 37.0,
+      "p90": 53.0,
+      "p95": 64.0,
+      "p99": 208.0,
+      "max": 300.0,
+      "mean": 43.28
+    },
+    "job_duration_ms": {
+      "score_communication": {
+        "count": 1000,
+        "p50": 25.09,
+        "p90": 36.69,
+        "p95": 45.59,
+        "p99": 128.26,
+        "max": 215.96,
+        "mean": 29.27
+      },
+      "ingest_batch_record": {
+        "count": 1000,
+        "p50": 39.38,
+        "p90": 56.39,
+        "p95": 69.73,
+        "p99": 113.9,
+        "max": 226.53,
+        "mean": 43.86
+      }
+    },
+    "exactly_once": {
+      "communications": 1000,
+      "created_records": 1000,
+      "communications_with_other_than_one_assessment": 0,
+      "engine_decisions": 1000,
+      "held": true
+    },
+    "samples": [
+      {
+        "t": 0.25,
+        "settled": 0,
+        "scored": 0
+      },
+      {
+        "t": 0.77,
+        "settled": 3,
+        "scored": 2
+      },
+      {
+        "t": 1.29,
+        "settled": 6,
+        "scored": 4
+      },
+      {
+        "t": 1.82,
+        "settled": 8,
+        "scored": 8
+      },
+      {
+        "t": 2.35,
+        "settled": 11,
+        "scored": 10
+      },
+      {
+        "t": 2.87,
+        "settled": 14,
+        "scored": 13
+      },
+      {
+        "t": 3.38,
+        "settled": 15,
+        "scored": 15
+      },
+      {
+        "t": 3.9,
+        "settled": 19,
+        "scored": 17
+      },
+      {
+        "t": 4.42,
+        "settled": 21,
+        "scored": 19
+      },
+      {
+        "t": 4.94,
+        "settled": 45,
+        "scored": 42
+      },
+      {
+        "t": 5.45,
+        "settled": 69,
+        "scored": 69
+      },
+      {
+        "t": 5.97,
+        "settled": 98,
+        "scored": 98
+      },
+      {
+        "t": 6.49,
+        "settled": 126,
+        "scored": 124
+      },
+      {
+        "t": 7.0,
+        "settled": 142,
+        "scored": 142
+      },
+      {
+        "t": 7.52,
+        "settled": 167,
+        "scored": 166
+      },
+      {
+        "t": 8.04,
+        "settled": 195,
+        "scored": 195
+      },
+      {
+        "t": 8.55,
+        "settled": 226,
+        "scored": 223
+      },
+      {
+        "t": 9.06,
+        "settled": 255,
+        "scored": 251
+      },
+      {
+        "t": 9.58,
+        "settled": 283,
+        "scored": 281
+      },
+      {
+        "t": 10.1,
+        "settled": 305,
+        "scored": 304
+      },
+      {
+        "t": 10.62,
+        "settled": 332,
+        "scored": 329
+      },
+      {
+        "t": 11.13,
+        "settled": 356,
+        "scored": 355
+      },
+      {
+        "t": 11.65,
+        "settled": 380,
+        "scored": 380
+      },
+      {
+        "t": 12.17,
+        "settled": 402,
+        "scored": 400
+      },
+      {
+        "t": 12.69,
+        "settled": 426,
+        "scored": 424
+      },
+      {
+        "t": 13.2,
+        "settled": 450,
+        "scored": 448
+      },
+      {
+        "t": 13.72,
+        "settled": 478,
+        "scored": 476
+      },
+      {
+        "t": 14.24,
+        "settled": 500,
+        "scored": 497
+      },
+      {
+        "t": 14.76,
+        "settled": 528,
+        "scored": 525
+      },
+      {
+        "t": 15.27,
+        "settled": 553,
+        "scored": 552
+      },
+      {
+        "t": 15.79,
+        "settled": 582,
+        "scored": 579
+      },
+      {
+        "t": 16.3,
+        "settled": 603,
+        "scored": 603
+      },
+      {
+        "t": 16.82,
+        "settled": 631,
+        "scored": 631
+      },
+      {
+        "t": 17.33,
+        "settled": 656,
+        "scored": 655
+      },
+      {
+        "t": 17.85,
+        "settled": 684,
+        "scored": 684
+      },
+      {
+        "t": 18.37,
+        "settled": 703,
+        "scored": 700
+      },
+      {
+        "t": 18.88,
+        "settled": 731,
+        "scored": 731
+      },
+      {
+        "t": 19.4,
+        "settled": 759,
+        "scored": 759
+      },
+      {
+        "t": 19.92,
+        "settled": 784,
+        "scored": 783
+      },
+      {
+        "t": 20.43,
+        "settled": 811,
+        "scored": 809
+      },
+      {
+        "t": 20.95,
+        "settled": 839,
+        "scored": 838
+      },
+      {
+        "t": 21.47,
+        "settled": 863,
+        "scored": 863
+      },
+      {
+        "t": 21.99,
+        "settled": 891,
+        "scored": 891
+      },
+      {
+        "t": 22.51,
+        "settled": 909,
+        "scored": 908
+      },
+      {
+        "t": 23.03,
+        "settled": 935,
+        "scored": 935
+      },
+      {
+        "t": 23.55,
+        "settled": 963,
+        "scored": 962
+      },
+      {
+        "t": 24.06,
+        "settled": 988,
+        "scored": 987
+      },
+      {
+        "t": 24.61,
+        "settled": 1000,
+        "scored": 1000
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+#cloud-config
+# The server's first boot. Coolify installs Docker itself when it validates the server, so
+# this only hardens SSH, makes swap (the stack's image builds briefly need more than 4 GB) and
+# keeps security updates on.
+
+package_update: true
+package_upgrade: true
+packages:
+  - unattended-upgrades
+  - fail2ban
+  - python3-systemd   # fail2ban's systemd backend reads the journal through it
+
+ssh_pwauth: false
+
+swap:
+  filename: /swapfile
+  size: ${swap_size}
+  maxsize: ${swap_size}
+
+write_files:
+  # Read before cloud-init's own 50-cloud-init.conf: sshd keeps the first value it reads.
+  - path: /etc/ssh/sshd_config.d/10-intentguard.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin prohibit-password
+      X11Forwarding no
+  - path: /etc/sysctl.d/90-intentguard.conf
+    permissions: "0644"
+    content: |
+      vm.swappiness = 10
+  # SSH is open to the internet: ban addresses that keep failing (Coolify logs in by key, so
+  # it never fails).
+  - path: /etc/fail2ban/jail.d/sshd.local
+    permissions: "0644"
+    content: |
+      [sshd]
+      enabled = true
+      backend = systemd
+      ignoreip = 127.0.0.1/8 ::1
+
+runcmd:
+  - [sysctl, --system]
+  - [systemctl, try-reload-or-restart, ssh]
+  - [systemctl, enable, --now, fail2ban]
+  - [systemctl, enable, --now, unattended-upgrades]

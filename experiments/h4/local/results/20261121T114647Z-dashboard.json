@@ -1,0 +1,123 @@
+{
+  "experiment": "dashboard",
+  "configuration": {
+    "machine": {
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "memory_bytes": 17179869184
+    },
+    "docker": {
+      "server": "29.7.2",
+      "vm_cpus": "10",
+      "vm_memory_bytes": "8319504384"
+    },
+    "images": {
+      "api": "sha256:9b4aac4cdea481d522dc58099311ba268b93e7d69277ee1ff753bfbc95d6b454",
+      "worker": "sha256:b3691cd9bcb218664c6849c27f7cd1586f8e42b1ca5e2130dd927a53f556d7ac",
+      "web": "sha256:7da87c76d00c06e6e03336590b1c582bf32508bdbe44120a4871c4cd300281c9"
+    },
+    "commit": "92f398579370869098e8a62d6c702730754a668d",
+    "uncommitted_changes": false,
+    "worker_concurrency": "4",
+    "worker_cpu_limit": "none (the Docker VM's CPUs)",
+    "telemetry": "true",
+    "worker_replicas": 1,
+    "model": "baseline",
+    "database": "postgres:18 in Compose"
+  },
+  "results": {
+    "runs": 10,
+    "usable_ms": {
+      "count": 10,
+      "p50": 431.0,
+      "p90": 449.0,
+      "p95": 449.0,
+      "p99": 449.0,
+      "max": 449.0,
+      "mean": 423.5
+    },
+    "timings": [
+      {
+        "usable_ms": 441,
+        "navigation": {
+          "ttfb": 25.600000023841858,
+          "dom_content_loaded": 410.80000001192093,
+          "load": 410.80000001192093
+        }
+      },
+      {
+        "usable_ms": 441,
+        "navigation": {
+          "ttfb": 15.199999988079071,
+          "dom_content_loaded": 56.80000001192093,
+          "load": 56.80000001192093
+        }
+      },
+      {
+        "usable_ms": 404,
+        "navigation": {
+          "ttfb": 13.899999976158142,
+          "dom_content_loaded": 64,
+          "load": 64.09999996423721
+        }
+      },
+      {
+        "usable_ms": 412,
+        "navigation": {
+          "ttfb": 4.599999964237213,
+          "dom_content_loaded": 44.19999998807907,
+          "load": 44.19999998807907
+        }
+      },
+      {
+        "usable_ms": 449,
+        "navigation": {
+          "ttfb": 21.5,
+          "dom_content_loaded": 44.5,
+          "load": 44.60000002384186
+        }
+      },
+      {
+        "usable_ms": 431,
+        "navigation": {
+          "ttfb": 8.300000011920929,
+          "dom_content_loaded": 31.69999998807907,
+          "load": 31.80000001192093
+        }
+      },
+      {
+        "usable_ms": 394,
+        "navigation": {
+          "ttfb": 5.199999988079071,
+          "dom_content_loaded": 28.30000001192093,
+          "load": 28.30000001192093
+        }
+      },
+      {
+        "usable_ms": 409,
+        "navigation": {
+          "ttfb": 5,
+          "dom_content_loaded": 53.19999998807907,
+          "load": 53.5
+        }
+      },
+      {
+        "usable_ms": 444,
+        "navigation": {
+          "ttfb": 15.700000047683716,
+          "dom_content_loaded": 44.80000001192093,
+          "load": 44.90000003576279
+        }
+      },
+      {
+        "usable_ms": 410,
+        "navigation": {
+          "ttfb": 17,
+          "dom_content_loaded": 39.59999996423721,
+          "load": 39.59999996423721
+        }
+      }
+    ]
+  }
+}

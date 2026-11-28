@@ -1,0 +1,196 @@
+{
+  "experiment": "batch",
+  "configuration": {
+    "machine": {
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "memory_bytes": 17179869184
+    },
+    "docker": {
+      "server": "29.7.2",
+      "vm_cpus": "10",
+      "vm_memory_bytes": "8319504384"
+    },
+    "images": {
+      "api": "sha256:9b4aac4cdea481d522dc58099311ba268b93e7d69277ee1ff753bfbc95d6b454",
+      "worker": "sha256:b3691cd9bcb218664c6849c27f7cd1586f8e42b1ca5e2130dd927a53f556d7ac",
+      "web": "sha256:7da87c76d00c06e6e03336590b1c582bf32508bdbe44120a4871c4cd300281c9"
+    },
+    "commit": "92f398579370869098e8a62d6c702730754a668d",
+    "uncommitted_changes": false,
+    "worker_concurrency": "4",
+    "worker_cpu_limit": "none (the Docker VM's CPUs)",
+    "telemetry": "true",
+    "worker_replicas": 1,
+    "model": "zeroshot",
+    "database": "postgres:18 in Compose"
+  },
+  "results": {
+    "batch_id": "01a1fdea-1d1f-7595-ba7b-9a506b058dac",
+    "records": 100,
+    "status": "completed",
+    "upload_seconds": 0.065,
+    "end_to_end_seconds": 10.63,
+    "records_per_second": 9.4,
+    "all_records_settled_at_seconds": 10.86,
+    "outcomes": {
+      "pending": 0,
+      "created": 100,
+      "duplicate": 0,
+      "rejected": 0,
+      "identity_conflict": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "scoring": {
+      "pending": 0,
+      "scored": 100,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoring_latency_ms": {
+      "count": 100,
+      "p50": 308.0,
+      "p90": 502.0,
+      "p95": 522.0,
+      "p99": 598.0,
+      "max": 598.0,
+      "mean": 327.59
+    },
+    "job_duration_ms": {
+      "score_communication": {
+        "count": 100,
+        "p50": 278.46,
+        "p90": 441.11,
+        "p95": 510.99,
+        "p99": 590.2,
+        "max": 590.2,
+        "mean": 302.37
+      },
+      "ingest_batch_record": {
+        "count": 100,
+        "p50": 88.42,
+        "p90": 143.74,
+        "p95": 185.38,
+        "p99": 248.44,
+        "max": 248.44,
+        "mean": 93.62
+      }
+    },
+    "exactly_once": {
+      "communications": 100,
+      "created_records": 100,
+      "communications_with_other_than_one_assessment": 0,
+      "engine_decisions": 100,
+      "held": true
+    },
+    "samples": [
+      {
+        "t": 0.07,
+        "settled": 0,
+        "scored": 0
+      },
+      {
+        "t": 0.65,
+        "settled": 4,
+        "scored": 0
+      },
+      {
+        "t": 1.16,
+        "settled": 8,
+        "scored": 8
+      },
+      {
+        "t": 1.74,
+        "settled": 13,
+        "scored": 10
+      },
+      {
+        "t": 2.29,
+        "settled": 18,
+        "scored": 14
+      },
+      {
+        "t": 2.81,
+        "settled": 23,
+        "scored": 20
+      },
+      {
+        "t": 3.34,
+        "settled": 29,
+        "scored": 25
+      },
+      {
+        "t": 3.89,
+        "settled": 35,
+        "scored": 31
+      },
+      {
+        "t": 4.41,
+        "settled": 41,
+        "scored": 39
+      },
+      {
+        "t": 4.96,
+        "settled": 47,
+        "scored": 43
+      },
+      {
+        "t": 5.5,
+        "settled": 51,
+        "scored": 48
+      },
+      {
+        "t": 6.03,
+        "settled": 54,
+        "scored": 51
+      },
+      {
+        "t": 6.59,
+        "settled": 60,
+        "scored": 56
+      },
+      {
+        "t": 7.11,
+        "settled": 65,
+        "scored": 62
+      },
+      {
+        "t": 7.65,
+        "settled": 71,
+        "scored": 68
+      },
+      {
+        "t": 8.18,
+        "settled": 76,
+        "scored": 74
+      },
+      {
+        "t": 8.71,
+        "settled": 81,
+        "scored": 78
+      },
+      {
+        "t": 9.25,
+        "settled": 87,
+        "scored": 84
+      },
+      {
+        "t": 9.8,
+        "settled": 92,
+        "scored": 90
+      },
+      {
+        "t": 10.34,
+        "settled": 99,
+        "scored": 95
+      },
+      {
+        "t": 10.86,
+        "settled": 100,
+        "scored": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# H1 (experiments/h1/README.md) on the frozen benchmark: the tfidf model and the SetFit
+# configuration selected on val (README "Selection"), both registered from their train
+# configs as the project's candidates and scored by their bundles. Val first, then
+# test as a final run.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h1/trained-synthetic.toml --final
+
+name = "h1-trained-synthetic"
+kind = "eval"
+description = "H1: tfidf and the selected SetFit model on wts-synthetic v1"
+seed = 0
+
+[dataset]
+name = "wts-synthetic"
+version = 1
+path = "datasets/synthetic"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "h1-synthetic-tfidf"
+version = "v1"
+split = "val"
+
+[[runs]]
+model = "h1-synthetic-setfit"
+version = "multilingual-i20-s1"
+split = "val"
+
+[[runs]]
+model = "h1-synthetic-tfidf"
+version = "v1"
+split = "test"
+
+[[runs]]
+model = "h1-synthetic-setfit"
+version = "multilingual-i20-s1"
+split = "test"

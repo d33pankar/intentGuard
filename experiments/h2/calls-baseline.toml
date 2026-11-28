@@ -1,0 +1,35 @@
+# H2 (experiments/h2/README.md): thresholds for baseline on wts-calls v0 (provisional), chosen
+# on val from the rows of its H1 val run (source_run) by expected loss and by accuracy,
+# per cost ratio (two-way) and per review cost (three-way), on its calibrated scores; then
+# frozen and scored on test as a final run (selected_by). The settings are pinned here.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h2/calls-baseline.toml --final
+
+name = "h2-calls-baseline"
+kind = "threshold"
+description = "H2: cost-chosen and accuracy-chosen thresholds for baseline on wts-calls v0"
+seed = 0
+
+[dataset]
+name = "wts-calls"
+version = 0
+path = "experiments/datasets/wts-calls/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[thresholds]
+cost_ratios = [1.0, 2.0, 5.0, 10.0]
+review_costs = [0.1, 0.2, 0.5]
+objectives = ["expected_loss", "accuracy"]
+
+[[runs]]
+model = "baseline"
+split = "val"
+source_run = "01a20135-e4ab-72f8-97a6-319c7522fd7f"
+
+[[runs]]
+model = "baseline"
+split = "test"

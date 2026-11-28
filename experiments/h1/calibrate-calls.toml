@@ -1,0 +1,37 @@
+# H1's calibrations of the models trained on wts-calls (experiments/h1/README.md,
+# "Calibration"): isotonic, fitted on wts-calls v0's (provisional) val split, which they did not train
+# on, cross-fitted (5 folds for the out-of-fold figures), 10 bins. One calibration per
+# model version, the project's, never replaced.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h1/calibrate-calls.toml
+
+name = "h1-calibrate-calls"
+kind = "calibrate"
+description = "H1: isotonic calibrations of the tfidf and selected SetFit models on wts-calls v0 val"
+seed = 0
+
+[dataset]
+name = "wts-calls"
+version = 0
+path = "experiments/datasets/wts-calls/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[calibration]
+folds = 5
+bins = 10
+
+[[runs]]
+model = "h1-calls-tfidf"
+version = "v1"
+split = "val"
+method = "isotonic"
+
+[[runs]]
+model = "h1-calls-setfit"
+version = "minilm-i20-s2"
+split = "val"
+method = "isotonic"

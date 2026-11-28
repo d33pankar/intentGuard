@@ -1,0 +1,30 @@
+# H1's transfer check (experiments/h1/README.md): the SetFit model selected and
+# trained on wts-calls v0 (provisional), scored on the frozen benchmark, val first,
+# then its test split as a final run of its own. Figures only: no comparison, no verdict.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h1/transfer-calls-on-synthetic.toml --final
+
+name = "h1-transfer-calls-on-synthetic"
+kind = "eval"
+description = "H1 transfer: h1-calls-setfit minilm-i20-s2 on wts-synthetic v1"
+seed = 0
+
+[dataset]
+name = "wts-synthetic"
+version = 1
+path = "datasets/synthetic"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "h1-calls-setfit"
+version = "minilm-i20-s2"
+split = "val"
+
+[[runs]]
+model = "h1-calls-setfit"
+version = "minilm-i20-s2"
+split = "test"

@@ -1,0 +1,29 @@
+# Hinglish track (experiments/hinglish/README.md) on wts-hinglish v0 (provisional): the Phase 1
+# baseline with the default v1 guards (the English rules every recorded number used), so the report
+# can show what the v2 guards decide differently on the same test items. Val first, then test as a
+# final run.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/hinglish/baseline-v1.toml --final
+
+name = "hinglish-baseline-v1"
+kind = "eval"
+description = "Hinglish track: baseline on wts-hinglish v0, v1 guards"
+seed = 0
+
+[dataset]
+name = "wts-hinglish"
+version = 0
+path = "experiments/datasets/wts-hinglish/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "baseline"
+split = "val"
+
+[[runs]]
+model = "baseline"
+split = "test"

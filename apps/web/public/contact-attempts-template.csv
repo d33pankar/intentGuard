@@ -1,0 +1,2 @@
+event_id,occurred_at,channel,outcome,mid,phone,email,full_name,product_code,campaign_id,duration_seconds,agent_ref
+crm-00001,2026-10-30T09:00:00+05:30,call,connected,,'+91 98765 43210,,,gold-card,,120,agent-7

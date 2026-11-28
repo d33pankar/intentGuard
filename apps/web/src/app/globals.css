@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  IntentGuard theme. Palette 2 from the brand palette sheet
+  ("Bold · High Contrast · Technical"): navy #01184B, blue #02579D,
+  sky #027FD0, ink #010102.
+
+  Brand colours live only in the --brand-* tokens. Every semantic token that
+  shadcn components consume (primary, secondary, accent, sidebar, chart, ...)
+  derives from them, and the brand tokens are also exposed as Tailwind colours
+  (bg-brand-navy, text-brand-sky, ...). Light theme only: there is no dark
+  variant and no .dark block by design.
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-mist: var(--brand-mist);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand (palette 2) */
+  --brand-navy: #01184b;
+  --brand-blue: #02579d;
+  --brand-sky: #027fd0;
+  --brand-ink: #010102;
+  --brand-mist: #e8f3fc;
+
+  /* Surfaces and text */
+  --background: #ffffff;
+  --foreground: var(--brand-ink);
+  --card: #ffffff;
+  --card-foreground: var(--brand-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-ink);
+  --muted: #f3f6fa;
+  --muted-foreground: #5a6a84;
+  --border: #d9e0ea;
+  --input: #d9e0ea;
+
+  /* Actions: primary = sky (the "Primary" button on the palette sheet),
+     secondary = blue, accent = mist for hover and selection surfaces */
+  --primary: var(--brand-sky);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-blue);
+  --secondary-foreground: #ffffff;
+  --accent: var(--brand-mist);
+  --accent-foreground: var(--brand-navy);
+  --ring: var(--brand-sky);
+
+  /* Status (not in the palette; kept neutral and accessible) */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+  --success: oklch(0.6 0.15 155);
+  --success-foreground: #ffffff;
+  --warning: oklch(0.78 0.16 75);
+  --warning-foreground: var(--brand-ink);
+
+  /* Charts: blues first, then tints, so series read as one system */
+  --chart-1: var(--brand-sky);
+  --chart-2: var(--brand-blue);
+  --chart-3: var(--brand-navy);
+  --chart-4: #66b3ea;
+  --chart-5: #9dcef2;
+
+  /* Sidebar: the navy header surface from the palette sheet */
+  --sidebar: var(--brand-navy);
+  --sidebar-foreground: #e6ecf5;
+  --sidebar-primary: var(--brand-sky);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brand-blue);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: color-mix(in oklab, #ffffff 12%, transparent);
+  --sidebar-ring: var(--brand-sky);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

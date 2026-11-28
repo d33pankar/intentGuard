@@ -1,0 +1,35 @@
+# H2 (experiments/h2/README.md): thresholds for baseline on wts-synthetic v1, chosen
+# on val from the rows of its H1 val run (source_run) by expected loss and by accuracy,
+# per cost ratio (two-way) and per review cost (three-way), on its calibrated scores; then
+# frozen and scored on test as a final run (selected_by). The settings are pinned here.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h2/synthetic-baseline.toml --final
+
+name = "h2-synthetic-baseline"
+kind = "threshold"
+description = "H2: cost-chosen and accuracy-chosen thresholds for baseline on wts-synthetic v1"
+seed = 0
+
+[dataset]
+name = "wts-synthetic"
+version = 1
+path = "datasets/synthetic"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[thresholds]
+cost_ratios = [1.0, 2.0, 5.0, 10.0]
+review_costs = [0.1, 0.2, 0.5]
+objectives = ["expected_loss", "accuracy"]
+
+[[runs]]
+model = "baseline"
+split = "val"
+source_run = "01a20135-c134-75fe-99a9-524e84544860"
+
+[[runs]]
+model = "baseline"
+split = "test"

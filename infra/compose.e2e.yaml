@@ -1,0 +1,67 @@
+# The e2e overlay (ADR-0036): a local stand-in for an LLM provider, on the stack's own
+# network, so the LLM journey never calls a real one. Layered on top of compose.yaml:
+#
+#   just up-e2e      the whole stack with the stub (CI's e2e job runs the same)
+#
+# `llm-stub` serves canned OpenAI-compatible answers over plain HTTP
+# (`manage.py llm_stub`, never the image's entrypoint). The api and the three workers
+# list it as their one allowed endpoint; only the api (a credential's test) and the
+# llm-worker (the calls) get a credentials key, as in compose.yaml: the worker and the
+# shadow-worker never open a credential.
+#
+# TEST-ONLY KEY. CREDENTIALS_KEYS below is the base64 of the 32 ASCII bytes
+# "e2e-only-not-a-secret-0123456789": public, in this file on purpose, and good for
+# nothing but sealing the e2e journey's invented credential. Never use it anywhere else;
+# a deployment makes its own (`manage.py rotate_credentials --new-key`).
+
+x-e2e-allowlist: &e2e-allowlist
+  LLM_ALLOWED_HOSTS: http://llm-stub:8090
+
+x-e2e-llm: &e2e-llm  # the allowlist, and the key: the api and the llm-worker
+  <<: *e2e-allowlist
+  CREDENTIALS_KEYS: ZTJlLW9ubHktbm90LWEtc2VjcmV0LTAxMjM0NTY3ODk=  # gitleaks:allow (test-only, see above)
+
+services:
+  llm-stub:
+    image: intentguard-api  # the one API image, which compose.yaml's `migrate` builds
+    environment:
+      DJANGO_SETTINGS_MODULE: intentguard.config.settings.prod
+      DJANGO_SECRET_KEY: e2e-stub-only-not-a-secret-0123456789abcdef0123456789
+      EMAIL_HOST: mailpit
+      LOG_FORMAT: json
+    command: ["python", "manage.py", "llm_stub", "--host", "0.0.0.0", "--port", "8090"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8090/health').status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    environment: *e2e-llm
+    depends_on:
+      llm-stub:
+        condition: service_healthy
+
+  worker:
+    environment: *e2e-allowlist  # no key: it never calls a provider
+    depends_on:
+      llm-stub:
+        condition: service_healthy
+
+  shadow-worker:
+    environment: *e2e-allowlist  # no key either
+    depends_on:
+      llm-stub:
+        condition: service_healthy
+
+  # The journey's LLM scoring and shadow jobs run here (the `llm` queue).
+  llm-worker:
+    # One job at a time in the journeys: e2e/llm.spec.ts proves a refused shadow call by
+    # the llm queue's order (a refusal leaves no row to poll), which only one slot makes
+    # strict. The stack's own llm-worker keeps its concurrency of 4.
+    command: ["python", "manage.py", "scoring_worker", "--queues", "llm", "--concurrency", "1"]
+    environment: *e2e-llm
+    depends_on:
+      llm-stub:
+        condition: service_healthy

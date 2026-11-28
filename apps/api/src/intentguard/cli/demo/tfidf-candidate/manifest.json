@@ -1,0 +1,30 @@
+{
+  "base_model": "",
+  "config": {
+    "classifier": {
+      "C": 4.0,
+      "kind": "LogisticRegression (multinomial)",
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "content_sha256": "21ef0959be863d37817ca202c9ca6f4fb796e1ade36e92716a23ff2f05e991be",
+    "dataset": "wts-synthetic",
+    "dataset_version": 1,
+    "items": 22,
+    "scikit_learn": "1.9.1",
+    "split": "train",
+    "trainer": "experiments/demo-candidate/train.py",
+    "vectorizer": {
+      "lowercase": true,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "norm": "l2",
+      "sublinear_tf": true
+    }
+  },
+  "family": "tfidf",
+  "format": "intentguard.bundle/1"
+}

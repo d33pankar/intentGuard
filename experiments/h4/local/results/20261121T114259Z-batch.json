@@ -1,0 +1,316 @@
+{
+  "experiment": "batch",
+  "configuration": {
+    "machine": {
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "memory_bytes": 17179869184
+    },
+    "docker": {
+      "server": "29.7.2",
+      "vm_cpus": "10",
+      "vm_memory_bytes": "8319504384"
+    },
+    "images": {
+      "api": "sha256:9b4aac4cdea481d522dc58099311ba268b93e7d69277ee1ff753bfbc95d6b454",
+      "worker": "sha256:b3691cd9bcb218664c6849c27f7cd1586f8e42b1ca5e2130dd927a53f556d7ac",
+      "web": "sha256:7da87c76d00c06e6e03336590b1c582bf32508bdbe44120a4871c4cd300281c9"
+    },
+    "commit": "92f398579370869098e8a62d6c702730754a668d",
+    "uncommitted_changes": false,
+    "worker_concurrency": "4",
+    "worker_cpu_limit": 4.0,
+    "telemetry": "true",
+    "worker_replicas": 1,
+    "model": "zeroshot",
+    "database": "postgres:18 in Compose"
+  },
+  "results": {
+    "batch_id": "01a1fdea-54bd-71b8-b139-d0cdb7636b97",
+    "records": 100,
+    "status": "completed",
+    "upload_seconds": 0.044,
+    "end_to_end_seconds": 22.81,
+    "records_per_second": 4.4,
+    "all_records_settled_at_seconds": 22.91,
+    "outcomes": {
+      "pending": 0,
+      "created": 100,
+      "duplicate": 0,
+      "rejected": 0,
+      "identity_conflict": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "scoring": {
+      "pending": 0,
+      "scored": 100,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoring_latency_ms": {
+      "count": 100,
+      "p50": 695.0,
+      "p90": 887.0,
+      "p95": 992.0,
+      "p99": 1101.0,
+      "max": 1101.0,
+      "mean": 696.12
+    },
+    "job_duration_ms": {
+      "score_communication": {
+        "count": 100,
+        "p50": 668.46,
+        "p90": 828.48,
+        "p95": 922.12,
+        "p99": 1089.15,
+        "max": 1089.15,
+        "mean": 647.03
+      },
+      "ingest_batch_record": {
+        "count": 100,
+        "p50": 199.88,
+        "p90": 310.79,
+        "p95": 376.65,
+        "p99": 404.72,
+        "max": 404.72,
+        "mean": 205.11
+      }
+    },
+    "exactly_once": {
+      "communications": 100,
+      "created_records": 100,
+      "communications_with_other_than_one_assessment": 0,
+      "engine_decisions": 100,
+      "held": true
+    },
+    "samples": [
+      {
+        "t": 0.05,
+        "settled": 0,
+        "scored": 0
+      },
+      {
+        "t": 0.57,
+        "settled": 4,
+        "scored": 0
+      },
+      {
+        "t": 1.09,
+        "settled": 8,
+        "scored": 4
+      },
+      {
+        "t": 1.6,
+        "settled": 8,
+        "scored": 4
+      },
+      {
+        "t": 2.13,
+        "settled": 10,
+        "scored": 8
+      },
+      {
+        "t": 2.66,
+        "settled": 13,
+        "scored": 10
+      },
+      {
+        "t": 3.18,
+        "settled": 14,
+        "scored": 13
+      },
+      {
+        "t": 3.69,
+        "settled": 17,
+        "scored": 14
+      },
+      {
+        "t": 4.2,
+        "settled": 21,
+        "scored": 17
+      },
+      {
+        "t": 4.76,
+        "settled": 22,
+        "scored": 18
+      },
+      {
+        "t": 5.28,
+        "settled": 25,
+        "scored": 21
+      },
+      {
+        "t": 5.79,
+        "settled": 26,
+        "scored": 23
+      },
+      {
+        "t": 6.31,
+        "settled": 29,
+        "scored": 25
+      },
+      {
+        "t": 6.86,
+        "settled": 30,
+        "scored": 28
+      },
+      {
+        "t": 7.37,
+        "settled": 33,
+        "scored": 31
+      },
+      {
+        "t": 7.88,
+        "settled": 37,
+        "scored": 33
+      },
+      {
+        "t": 8.39,
+        "settled": 37,
+        "scored": 35
+      },
+      {
+        "t": 8.91,
+        "settled": 41,
+        "scored": 38
+      },
+      {
+        "t": 9.41,
+        "settled": 42,
+        "scored": 41
+      },
+      {
+        "t": 9.96,
+        "settled": 46,
+        "scored": 42
+      },
+      {
+        "t": 10.47,
+        "settled": 48,
+        "scored": 46
+      },
+      {
+        "t": 10.99,
+        "settled": 51,
+        "scored": 47
+      },
+      {
+        "t": 11.51,
+        "settled": 52,
+        "scored": 49
+      },
+      {
+        "t": 12.05,
+        "settled": 56,
+        "scored": 52
+      },
+      {
+        "t": 12.57,
+        "settled": 57,
+        "scored": 55
+      },
+      {
+        "t": 13.08,
+        "settled": 60,
+        "scored": 57
+      },
+      {
+        "t": 13.59,
+        "settled": 62,
+        "scored": 59
+      },
+      {
+        "t": 14.1,
+        "settled": 64,
+        "scored": 61
+      },
+      {
+        "t": 14.62,
+        "settled": 67,
+        "scored": 63
+      },
+      {
+        "t": 15.15,
+        "settled": 68,
+        "scored": 65
+      },
+      {
+        "t": 15.67,
+        "settled": 70,
+        "scored": 68
+      },
+      {
+        "t": 16.18,
+        "settled": 73,
+        "scored": 69
+      },
+      {
+        "t": 16.69,
+        "settled": 74,
+        "scored": 72
+      },
+      {
+        "t": 17.21,
+        "settled": 76,
+        "scored": 74
+      },
+      {
+        "t": 17.74,
+        "settled": 79,
+        "scored": 76
+      },
+      {
+        "t": 18.27,
+        "settled": 81,
+        "scored": 78
+      },
+      {
+        "t": 18.78,
+        "settled": 82,
+        "scored": 81
+      },
+      {
+        "t": 19.3,
+        "settled": 86,
+        "scored": 82
+      },
+      {
+        "t": 19.81,
+        "settled": 87,
+        "scored": 85
+      },
+      {
+        "t": 20.35,
+        "settled": 90,
+        "scored": 86
+      },
+      {
+        "t": 20.86,
+        "settled": 94,
+        "scored": 90
+      },
+      {
+        "t": 21.38,
+        "settled": 95,
+        "scored": 93
+      },
+      {
+        "t": 21.89,
+        "settled": 97,
+        "scored": 95
+      },
+      {
+        "t": 22.4,
+        "settled": 99,
+        "scored": 97
+      },
+      {
+        "t": 22.91,
+        "settled": 100,
+        "scored": 100
+      }
+    ]
+  }
+}

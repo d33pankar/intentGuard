@@ -1,0 +1,36 @@
+# H1's calibrations of the built-ins (experiments/h1/README.md, "Calibration"):
+# isotonic, fitted on the frozen benchmark's train split, which neither model trained
+# on; 5 folds for the out-of-fold figures, 10 bins. One calibration per model version
+# and prompt style, the project's, never replaced.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h1/calibrate-builtins.toml
+
+name = "h1-calibrate-builtins"
+kind = "calibrate"
+description = "H1: isotonic calibrations of baseline and zeroshot/direct on wts-synthetic v1 train"
+seed = 0
+
+[dataset]
+name = "wts-synthetic"
+version = 1
+path = "datasets/synthetic"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[calibration]
+folds = 5
+bins = 10
+
+[[runs]]
+model = "baseline"
+split = "train"
+method = "isotonic"
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "train"
+method = "isotonic"

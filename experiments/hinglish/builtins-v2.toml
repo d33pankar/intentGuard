@@ -1,0 +1,39 @@
+# Hinglish track (experiments/hinglish/README.md) on wts-hinglish v0 (provisional): the two
+# built-ins, fixed before any look: the Phase 1 baseline and zero-shot with the `direct`
+# prompt style, scored with the v2 guards (ADR-0037). Val first, then test as a final run.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/hinglish/builtins-v2.toml --final
+
+name = "hinglish-builtins-v2"
+kind = "eval"
+description = "Hinglish track: baseline and zeroshot/direct on wts-hinglish v0, v2 guards"
+seed = 0
+guards = "v2"
+
+[dataset]
+name = "wts-hinglish"
+version = 0
+path = "experiments/datasets/wts-hinglish/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "baseline"
+split = "val"
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "val"
+
+[[runs]]
+model = "baseline"
+split = "test"
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "test"

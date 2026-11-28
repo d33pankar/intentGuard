@@ -1,0 +1,80 @@
+# S3 mode: raw transcript objects go to a bucket in LocalStack instead of the
+# `objects` volume (ADR-0013). Layered on top of compose.yaml:
+#
+#   just up-s3        the whole stack in S3 mode
+#   just localstack   LocalStack alone, for the host dev loop (see .env.example)
+#
+# Needs a LocalStack Pro auth token in LOCALSTACK_AUTH_TOKEN (.env or the shell).
+
+x-s3-env: &s3-env
+  OBJECT_STORAGE: s3
+  S3_BUCKET: ${S3_BUCKET:-intentguard}
+  S3_ENDPOINT_URL: http://localstack:4566
+  S3_REGION: ${S3_REGION:-us-east-1}
+  # LocalStack accepts any credentials; `test` maps to its default account.
+  S3_ACCESS_KEY_ID: test
+  S3_SECRET_ACCESS_KEY: test
+
+services:
+  localstack:
+    # Pinned: persisted state may not load into a different LocalStack version.
+    image: localstack/localstack-pro:2026.10.4
+    ports:
+      - "127.0.0.1:${LOCALSTACK_PORT:-4566}:4566"
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+      SERVICES: s3
+      # Objects survive restarts, like the Postgres rows that point at them.
+      PERSISTENCE: "1"
+      IG_S3_BUCKET: ${S3_BUCKET:-intentguard}
+      IG_S3_REGION: ${S3_REGION:-us-east-1}
+    volumes:
+      - localstackdata:/var/lib/localstack
+      - ./localstack/ready.d:/etc/localstack/init/ready.d:ro
+    healthcheck:
+      # Healthy once the ready.d hook has created the bucket, not merely when the gateway answers.
+      test:
+        - CMD
+        - python3
+        - -c
+        - |
+          import json, sys, urllib.request as u
+          url = "http://localhost:4566/_localstack/init/ready"
+          ready = json.load(u.build_opener(u.ProxyHandler({})).open(url, timeout=2))
+          scripts = ready.get("scripts") or []
+          done = all(s.get("state") == "SUCCESSFUL" for s in scripts)
+          sys.exit(0 if ready.get("completed") and scripts and done else 1)
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 15s
+
+  migrate:
+    environment: *s3-env
+
+  api:
+    environment: *s3-env
+    depends_on:
+      localstack:
+        condition: service_healthy
+
+  worker:
+    environment: *s3-env
+    depends_on:
+      localstack:
+        condition: service_healthy
+
+  shadow-worker:
+    environment: *s3-env
+    depends_on:
+      localstack:
+        condition: service_healthy
+
+  llm-worker:
+    environment: *s3-env
+    depends_on:
+      localstack:
+        condition: service_healthy
+
+volumes:
+  localstackdata:

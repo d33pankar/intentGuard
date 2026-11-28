@@ -1,0 +1,40 @@
+# H3 (experiments/h3/README.md): average, weighted and learned fusion of the calibrated
+# scores of h1-calls-setfit minilm-i20-s2 on wts-multichannel v0 (provisional), each case
+# decided under the seven patterns of its call, email and form. The val entry is the
+# selection run: it scores every train and val text once, takes weighted's weights from
+# {0, 0.5, 1, 2}^3 by the val loss and fits learned on train with its C chosen by the same
+# loss, at C_FS : C_FC of 5 to 1 and a review cost of 0.2. The test entry, a final run,
+# scores test once and applies what the selection froze. The settings are pinned here.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h3/multichannel-setfit.toml --final
+
+name = "h3-multichannel-setfit"
+kind = "fusion"
+description = "H3: average, weighted and learned fusion of h1-calls-setfit minilm-i20-s2 (calibrated) on wts-multichannel v0"
+seed = 0
+
+[dataset]
+name = "wts-multichannel"
+version = 0
+path = "experiments/datasets/wts-multichannel/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[fusion]
+cost_ratio = 5.0
+review_cost = 0.2
+
+[[runs]]
+model = "h1-calls-setfit"
+version = "minilm-i20-s2"
+split = "val"
+calibrated = true
+
+[[runs]]
+model = "h1-calls-setfit"
+version = "minilm-i20-s2"
+split = "test"
+calibrated = true

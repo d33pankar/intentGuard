@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "group:allNonMajor"],
+  "schedule": ["before 6am on monday"],
+  "timezone": "Asia/Kolkata",
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "packageRules": [
+    { "matchManagers": ["pep621"], "groupName": "python dependencies" },
+    { "matchManagers": ["npm"], "groupName": "javascript dependencies" },
+    { "matchManagers": ["github-actions"], "groupName": "github actions" },
+    { "matchManagers": ["dockerfile", "docker-compose"], "groupName": "docker images" },
+    { "matchUpdateTypes": ["major"], "dependencyDashboardApproval": true }
+  ]
+}

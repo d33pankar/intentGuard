@@ -1,0 +1,1403 @@
+{
+  "commits": {
+    "final": "621b046aa522e9a80ba4c4339ce8e5741ae124fc",
+    "selection": "621b046aa522e9a80ba4c4339ce8e5741ae124fc"
+  },
+  "comparisons": [
+    {
+      "accuracy": {
+        "estimate": 0.6488,
+        "high": 0.7738,
+        "low": 0.5179
+      },
+      "cases": 16,
+      "difference": {
+        "estimate": -0.0125,
+        "high": 0.0107,
+        "low": -0.0393
+      },
+      "loss": 0.1286,
+      "method": "weighted",
+      "uncertain": {
+        "forced": 15,
+        "n": 56,
+        "review": 41
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "accuracy": {
+        "estimate": 0.6726,
+        "high": 0.7917,
+        "low": 0.5417
+      },
+      "cases": 16,
+      "difference": {
+        "estimate": -0.0125,
+        "high": 0.0268,
+        "low": -0.0696
+      },
+      "loss": 0.1286,
+      "method": "learned",
+      "uncertain": {
+        "forced": 11,
+        "n": 56,
+        "review": 45
+      },
+      "verdict": "inconclusive"
+    }
+  ],
+  "config": "experiments/h3/multichannel-setfit.toml",
+  "costs": {
+    "false_continue": 1.0,
+    "false_stop": 5.0,
+    "review": 0.2
+  },
+  "counts": {
+    "test": {
+      "case_label": {
+        "DISENGAGED": 8,
+        "INTERESTED": 8,
+        "UNCERTAIN": 8
+      },
+      "cases": 24,
+      "texts": 72
+    },
+    "train": {
+      "case_label": {
+        "DISENGAGED": 7,
+        "INTERESTED": 7,
+        "UNCERTAIN": 6
+      },
+      "cases": 20,
+      "texts": 60
+    },
+    "val": {
+      "case_label": {
+        "DISENGAGED": 5,
+        "INTERESTED": 5,
+        "UNCERTAIN": 6
+      },
+      "cases": 16,
+      "texts": 48
+    }
+  },
+  "dataset": "wts-multichannel",
+  "final_run": "01a2058a-af30-7667-ad1d-70174c481a79",
+  "format": "intentguard.h3-comparisons/1",
+  "model": {
+    "calibration": {
+      "method": "isotonic",
+      "params": {
+        "x": [
+          0.103,
+          0.353,
+          0.429,
+          0.502,
+          0.505,
+          0.562,
+          0.616,
+          0.909
+        ],
+        "y": [
+          0.0,
+          0.0,
+          0.470588,
+          0.470588,
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "calibration_run": "01a20136-eaec-73e2-9d00-8095011b1e78",
+    "name": "h1-calls-setfit",
+    "score_kind": "calibrated",
+    "version": "minilm-i20-s2"
+  },
+  "other_runs": [],
+  "protocol": "experiments/h3/README.md",
+  "provisional": true,
+  "resamples": 10000,
+  "seed": 0,
+  "selection": {
+    "learned": {
+      "C": 1.0,
+      "candidates": [
+        {
+          "C": 0.01,
+          "numbers": {
+            "channels": [
+              "call",
+              "email",
+              "form"
+            ],
+            "fitted_by": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+            "intercept": 0.11014,
+            "presence": {
+              "call": -0.00441,
+              "email": 0.015926,
+              "form": 0.011682
+            },
+            "schema": 1,
+            "score": {
+              "call": 0.086836,
+              "email": 0.018615,
+              "form": 0.03652
+            }
+          },
+          "reason": "",
+          "status": "fitted",
+          "val_loss": 0.1771
+        },
+        {
+          "C": 0.1,
+          "numbers": {
+            "channels": [
+              "call",
+              "email",
+              "form"
+            ],
+            "fitted_by": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+            "intercept": -0.512436,
+            "presence": {
+              "call": -0.040498,
+              "email": 0.100552,
+              "form": 0.071437
+            },
+            "schema": 1,
+            "score": {
+              "call": 0.709756,
+              "email": 0.149083,
+              "form": 0.314132
+            }
+          },
+          "reason": "",
+          "status": "fitted",
+          "val_loss": 0.1686
+        },
+        {
+          "C": 1.0,
+          "numbers": {
+            "channels": [
+              "call",
+              "email",
+              "form"
+            ],
+            "fitted_by": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+            "intercept": -2.531491,
+            "presence": {
+              "call": -0.2393,
+              "email": 0.22213,
+              "form": 0.112574
+            },
+            "schema": 1,
+            "score": {
+              "call": 2.832585,
+              "email": 0.524919,
+              "form": 1.55228
+            }
+          },
+          "reason": "",
+          "status": "fitted",
+          "val_loss": 0.1571
+        },
+        {
+          "C": 10.0,
+          "numbers": {
+            "channels": [
+              "call",
+              "email",
+              "form"
+            ],
+            "fitted_by": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+            "intercept": -4.915718,
+            "presence": {
+              "call": -0.555324,
+              "email": 0.322011,
+              "form": 0.077429
+            },
+            "schema": 1,
+            "score": {
+              "call": 5.317152,
+              "email": 0.683076,
+              "form": 3.510115
+            }
+          },
+          "reason": "",
+          "status": "fitted",
+          "val_loss": 0.5657
+        },
+        {
+          "C": 100.0,
+          "numbers": {
+            "channels": [
+              "call",
+              "email",
+              "form"
+            ],
+            "fitted_by": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+            "intercept": -5.907475,
+            "presence": {
+              "call": -0.674827,
+              "email": 0.370246,
+              "form": 0.074642
+            },
+            "schema": 1,
+            "score": {
+              "call": 6.324028,
+              "email": 0.677815,
+              "form": 4.415235
+            }
+          },
+          "reason": "",
+          "status": "fitted",
+          "val_loss": 0.6343
+        }
+      ],
+      "fit_rows": {
+        "DISENGAGED": 36,
+        "INTERESTED": 48,
+        "UNCERTAIN": 36
+      },
+      "numbers": {
+        "channels": [
+          "call",
+          "email",
+          "form"
+        ],
+        "fitted_by": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+        "intercept": -2.531491,
+        "presence": {
+          "call": -0.2393,
+          "email": 0.22213,
+          "form": 0.112574
+        },
+        "schema": 1,
+        "score": {
+          "call": 2.832585,
+          "email": 0.524919,
+          "form": 1.55228
+        }
+      },
+      "status": "fitted",
+      "val_loss": 0.1571
+    },
+    "val": [
+      {
+        "accuracy": {
+          "estimate": 0.6696,
+          "high": 0.7857,
+          "low": 0.5625
+        },
+        "cases": 16,
+        "false_continue": 6,
+        "false_stop": 0,
+        "interval": "case_bootstrap",
+        "loss": 0.1457,
+        "method": "average",
+        "pattern": "all",
+        "review": 53,
+        "rows": 112,
+        "stop_or_continue": 70,
+        "uncertain": {
+          "forced": 10,
+          "n": 42,
+          "review": 32
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.6518,
+          "high": 0.7768,
+          "low": 0.5268
+        },
+        "cases": 16,
+        "false_continue": 4,
+        "false_stop": 0,
+        "interval": "case_bootstrap",
+        "loss": 0.1286,
+        "method": "weighted",
+        "pattern": "all",
+        "review": 57,
+        "rows": 112,
+        "stop_or_continue": 70,
+        "uncertain": {
+          "forced": 10,
+          "n": 42,
+          "review": 32
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.6429,
+          "high": 0.7857,
+          "low": 0.4911
+        },
+        "cases": 16,
+        "false_continue": 5,
+        "false_stop": 0,
+        "interval": "case_bootstrap",
+        "loss": 0.1571,
+        "method": "learned",
+        "pattern": "all",
+        "review": 67,
+        "rows": 112,
+        "stop_or_continue": 70,
+        "uncertain": {
+          "forced": 5,
+          "n": 42,
+          "review": 37
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.625,
+          "high": 0.8152,
+          "low": 0.3864
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.18,
+        "method": "average",
+        "pattern": "call",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 1,
+          "n": 6,
+          "review": 5
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.625,
+          "high": 0.8152,
+          "low": 0.3864
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.18,
+        "method": "weighted",
+        "pattern": "call",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 1,
+          "n": 6,
+          "review": 5
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.625,
+          "high": 0.8152,
+          "low": 0.3864
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.18,
+        "method": "learned",
+        "pattern": "call",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 1,
+          "n": 6,
+          "review": 5
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.5,
+          "high": 0.72,
+          "low": 0.28
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.18,
+        "method": "average",
+        "pattern": "email",
+        "review": 7,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 3,
+          "n": 6,
+          "review": 3
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.5,
+          "high": 0.72,
+          "low": 0.28
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.18,
+        "method": "weighted",
+        "pattern": "email",
+        "review": 7,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 3,
+          "n": 6,
+          "review": 3
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.5625,
+          "high": 0.769,
+          "low": 0.3318
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.12,
+        "method": "learned",
+        "pattern": "email",
+        "review": 11,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 1,
+          "n": 6,
+          "review": 5
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.5,
+          "high": 0.72,
+          "low": 0.28
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.2,
+        "method": "average",
+        "pattern": "form",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.5,
+          "high": 0.72,
+          "low": 0.28
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.2,
+        "method": "weighted",
+        "pattern": "form",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.5,
+          "high": 0.72,
+          "low": 0.28
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.22,
+        "method": "learned",
+        "pattern": "form",
+        "review": 11,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 1,
+          "n": 6,
+          "review": 5
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.75,
+          "high": 0.8982,
+          "low": 0.505
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.04,
+        "method": "average",
+        "pattern": "call+email",
+        "review": 6,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.75,
+          "high": 0.8982,
+          "low": 0.505
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.04,
+        "method": "weighted",
+        "pattern": "call+email",
+        "review": 6,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.6875,
+          "high": 0.8584,
+          "low": 0.444
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.1,
+        "method": "learned",
+        "pattern": "call+email",
+        "review": 11,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.625,
+          "high": 0.8152,
+          "low": 0.3864
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.16,
+        "method": "average",
+        "pattern": "call+form",
+        "review": 7,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.625,
+          "high": 0.8152,
+          "low": 0.3864
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.08,
+        "method": "weighted",
+        "pattern": "call+form",
+        "review": 8,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.625,
+          "high": 0.8152,
+          "low": 0.3864
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.16,
+        "method": "learned",
+        "pattern": "call+form",
+        "review": 7,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 2,
+          "n": 6,
+          "review": 4
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.8125,
+          "high": 0.9341,
+          "low": 0.5699
+        },
+        "cases": 16,
+        "false_continue": 2,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.22,
+        "method": "average",
+        "pattern": "email+form",
+        "review": 7,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.75,
+          "high": 0.8982,
+          "low": 0.505
+        },
+        "cases": 16,
+        "false_continue": 1,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.16,
+        "method": "weighted",
+        "pattern": "email+form",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.75,
+          "high": 0.8982,
+          "low": 0.505
+        },
+        "cases": 16,
+        "false_continue": 2,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.24,
+        "method": "learned",
+        "pattern": "email+form",
+        "review": 8,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.875,
+          "high": 0.965,
+          "low": 0.6398
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.04,
+        "method": "average",
+        "pattern": "call+email+form",
+        "review": 8,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.8125,
+          "high": 0.9341,
+          "low": 0.5699
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.06,
+        "method": "weighted",
+        "pattern": "call+email+form",
+        "review": 9,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      },
+      {
+        "accuracy": {
+          "estimate": 0.75,
+          "high": 0.8982,
+          "low": 0.505
+        },
+        "cases": 16,
+        "false_continue": 0,
+        "false_stop": 0,
+        "interval": "wilson",
+        "loss": 0.08,
+        "method": "learned",
+        "pattern": "call+email+form",
+        "review": 10,
+        "rows": 16,
+        "stop_or_continue": 10,
+        "uncertain": {
+          "forced": 0,
+          "n": 6,
+          "review": 6
+        }
+      }
+    ],
+    "weighted": {
+      "candidates": 63,
+      "tied": 1,
+      "val_loss": 0.1286,
+      "weights": {
+        "call": 0.5,
+        "email": 0.5,
+        "form": 2.0
+      }
+    }
+  },
+  "selection_run": "01a2058a-a9ad-71b4-af8a-3e8ca550cd87",
+  "settings": {
+    "band": {
+      "review_high": 0.6,
+      "review_low": 0.4,
+      "threshold": 0.5
+    },
+    "channels": [
+      "call",
+      "email",
+      "form"
+    ],
+    "cost_ratio": 5.0,
+    "patterns": [
+      "call",
+      "email",
+      "form",
+      "call+email",
+      "call+form",
+      "email+form",
+      "call+email+form"
+    ],
+    "regularization": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "review_cost": 0.2,
+    "review_on_conflict": true,
+    "weight_grid": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "within_channel": "latest"
+  },
+  "test": [
+    {
+      "accuracy": {
+        "estimate": 0.6726,
+        "high": 0.7976,
+        "low": 0.5417
+      },
+      "cases": 24,
+      "false_continue": 10,
+      "false_stop": 0,
+      "interval": "case_bootstrap",
+      "loss": 0.1411,
+      "method": "average",
+      "pattern": "all",
+      "review": 69,
+      "rows": 168,
+      "stop_or_continue": 112,
+      "uncertain": {
+        "forced": 16,
+        "n": 56,
+        "review": 40
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.6488,
+        "high": 0.7738,
+        "low": 0.5179
+      },
+      "cases": 24,
+      "false_continue": 7,
+      "false_stop": 0,
+      "interval": "case_bootstrap",
+      "loss": 0.1286,
+      "method": "weighted",
+      "pattern": "all",
+      "review": 78,
+      "rows": 168,
+      "stop_or_continue": 112,
+      "uncertain": {
+        "forced": 15,
+        "n": 56,
+        "review": 41
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.6726,
+        "high": 0.7917,
+        "low": 0.5417
+      },
+      "cases": 24,
+      "false_continue": 7,
+      "false_stop": 0,
+      "interval": "case_bootstrap",
+      "loss": 0.1286,
+      "method": "learned",
+      "pattern": "all",
+      "review": 82,
+      "rows": 168,
+      "stop_or_continue": 112,
+      "uncertain": {
+        "forced": 11,
+        "n": 56,
+        "review": 45
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.625,
+        "high": 0.7884,
+        "low": 0.4271
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1875,
+      "method": "average",
+      "pattern": "call",
+      "review": 11,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.625,
+        "high": 0.7884,
+        "low": 0.4271
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1875,
+      "method": "weighted",
+      "pattern": "call",
+      "review": 11,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5833,
+        "high": 0.7553,
+        "low": 0.3883
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.2,
+      "method": "learned",
+      "pattern": "call",
+      "review": 12,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5833,
+        "high": 0.7553,
+        "low": 0.3883
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1875,
+      "method": "average",
+      "pattern": "email",
+      "review": 10,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 3,
+        "n": 8,
+        "review": 5
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5833,
+        "high": 0.7553,
+        "low": 0.3883
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1875,
+      "method": "weighted",
+      "pattern": "email",
+      "review": 10,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 3,
+        "n": 8,
+        "review": 5
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5833,
+        "high": 0.7553,
+        "low": 0.3883
+      },
+      "cases": 24,
+      "false_continue": 1,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1625,
+      "method": "learned",
+      "pattern": "email",
+      "review": 15,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 1,
+        "n": 8,
+        "review": 7
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5833,
+        "high": 0.7553,
+        "low": 0.3883
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1,
+      "method": "average",
+      "pattern": "form",
+      "review": 14,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5833,
+        "high": 0.7553,
+        "low": 0.3883
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1,
+      "method": "weighted",
+      "pattern": "form",
+      "review": 14,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.5417,
+        "high": 0.7211,
+        "low": 0.3507
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1125,
+      "method": "learned",
+      "pattern": "form",
+      "review": 15,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.7083,
+        "high": 0.8509,
+        "low": 0.5083
+      },
+      "cases": 24,
+      "false_continue": 3,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.2,
+      "method": "average",
+      "pattern": "call+email",
+      "review": 6,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 3,
+        "n": 8,
+        "review": 5
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.7083,
+        "high": 0.8509,
+        "low": 0.5083
+      },
+      "cases": 24,
+      "false_continue": 3,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.2,
+      "method": "weighted",
+      "pattern": "call+email",
+      "review": 6,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 3,
+        "n": 8,
+        "review": 5
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.7083,
+        "high": 0.8509,
+        "low": 0.5083
+      },
+      "cases": 24,
+      "false_continue": 1,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1125,
+      "method": "learned",
+      "pattern": "call+email",
+      "review": 10,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.7083,
+        "high": 0.8509,
+        "low": 0.5083
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1625,
+      "method": "average",
+      "pattern": "call+form",
+      "review": 9,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.6667,
+        "high": 0.8203,
+        "low": 0.4671
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.075,
+      "method": "weighted",
+      "pattern": "call+form",
+      "review": 12,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.75,
+        "high": 0.88,
+        "low": 0.551
+      },
+      "cases": 24,
+      "false_continue": 2,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.15,
+      "method": "learned",
+      "pattern": "call+form",
+      "review": 8,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.6667,
+        "high": 0.8203,
+        "low": 0.4671
+      },
+      "cases": 24,
+      "false_continue": 1,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1125,
+      "method": "average",
+      "pattern": "email+form",
+      "review": 9,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 3,
+        "n": 8,
+        "review": 5
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.625,
+        "high": 0.7884,
+        "low": 0.4271
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.0875,
+      "method": "weighted",
+      "pattern": "email+form",
+      "review": 13,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.7083,
+        "high": 0.8509,
+        "low": 0.5083
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.0625,
+      "method": "learned",
+      "pattern": "email+form",
+      "review": 11,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 2,
+        "n": 8,
+        "review": 6
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.8333,
+        "high": 0.9332,
+        "low": 0.6415
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.0375,
+      "method": "average",
+      "pattern": "call+email+form",
+      "review": 10,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 1,
+        "n": 8,
+        "review": 7
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.75,
+        "high": 0.88,
+        "low": 0.551
+      },
+      "cases": 24,
+      "false_continue": 0,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.0625,
+      "method": "weighted",
+      "pattern": "call+email+form",
+      "review": 12,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 1,
+        "n": 8,
+        "review": 7
+      }
+    },
+    {
+      "accuracy": {
+        "estimate": 0.8333,
+        "high": 0.9332,
+        "low": 0.6415
+      },
+      "cases": 24,
+      "false_continue": 1,
+      "false_stop": 0,
+      "interval": "wilson",
+      "loss": 0.1,
+      "method": "learned",
+      "pattern": "call+email+form",
+      "review": 11,
+      "rows": 24,
+      "stop_or_continue": 16,
+      "uncertain": {
+        "forced": 0,
+        "n": 8,
+        "review": 8
+      }
+    }
+  ],
+  "test_looks": 1,
+  "verdicts": {
+    "learned": "inconclusive",
+    "weighted": "inconclusive"
+  },
+  "version": "0"
+}

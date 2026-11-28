@@ -1,0 +1,32 @@
+# Hinglish track selection grid (experiments/hinglish/README.md) on wts-calls-hinglish v0
+# (provisional): SetFit on paraphrase-multilingual-MiniLM-L12-v2,
+# 20 pairs per item, seed 0. The v2 guards leave out the train items they decide and
+# score val (ADR-0037).
+#
+#     just train experiments/hinglish/train-setfit-multilingual-i20-s0.toml --probe
+
+name = "hinglish-train-setfit-multilingual-i20-s0"
+kind = "train"
+description = "Hinglish grid: setfit, paraphrase-multilingual-MiniLM-L12-v2, num_iterations 20, seed 0, on wts-calls-hinglish v0"
+seed = 0
+guards = "v2"
+
+[dataset]
+name = "wts-calls-hinglish"
+version = 0
+path = "experiments/datasets/wts-calls-hinglish/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[model]
+name = "hinglish-setfit"
+version = "multilingual-i20-s0"
+
+[train]
+rung = "setfit"
+base_model = "paraphrase-multilingual-minilm-l12-v2"
+num_iterations = 20
+seed = 0

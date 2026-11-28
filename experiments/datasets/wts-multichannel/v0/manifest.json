@@ -1,0 +1,50 @@
+{
+  "case_label_rule": "wts-case-rule-1",
+  "label_rule": "wts-label-rule-1",
+  "provenance": {
+    "case_labels_both_labellers_gave_as_written": 78,
+    "checked": "check_cases.py on every written case: the scenario's texts and wts-case-rule-1, the formats and word ranges, the worker's opt-out rule on exactly the one opt-out text of each opt_out_one_channel case and its bare-reply rule only on thin texts, no do-not-contact words elsewhere, no near-duplicates among the texts, no near-duplicate or containment with any wts-synthetic v1 or wts-calls v0 text, no copy of a baseline training or probe line, no phone number, email address, link or Devanagari",
+    "chosen": {
+      "all_closed": 6,
+      "all_vague": 7,
+      "all_warm": 10,
+      "commit_and_refuse": 7,
+      "one_commits": 10,
+      "opt_out_one_channel": 7,
+      "polite_then_refusal": 7,
+      "thin_mixed": 6
+    },
+    "kept_by_both_labellers": {
+      "all_closed": 8,
+      "all_vague": 9,
+      "all_warm": 13,
+      "commit_and_refuse": 9,
+      "one_commits": 13,
+      "opt_out_one_channel": 9,
+      "polite_then_refusal": 9,
+      "thin_mixed": 8
+    },
+    "labellers_agreed_with_each_other": 78,
+    "labellers_agreed_with_the_written_labels": 78,
+    "labels": "the text labels and the case label each case was written for, kept only where two independent blind model labellers (Claude Sonnet and Claude Fable, one case's texts in time order under a neutral reference, shuffled, never a scenario or a written label) both gave the case label and all three text labels",
+    "provisional": "model-written and model-labelled: every number from this version says so, until two people annotate it through the tool and their version replaces it",
+    "source": "experiments/datasets/wts-multichannel/README.md",
+    "texts": "synthetic cases written by a model (Claude Opus) in the slice 4.9 build session, from the annotation contracts alone, with fictional institutions and people: one customer and campaign in one month, a call transcript, an email reply and a feedback form in a time order; each text stored as ingest stores it (an email through domain.email_reply.email_words, a form rendered by domain.feedback.render)",
+    "texts_both_labellers_gave_as_written": 234,
+    "written": {
+      "all_closed": 8,
+      "all_vague": 9,
+      "all_warm": 13,
+      "commit_and_refuse": 9,
+      "one_commits": 13,
+      "opt_out_one_channel": 9,
+      "polite_then_refusal": 9,
+      "thin_mixed": 8
+    }
+  },
+  "provisional": true,
+  "seed": 20261123,
+  "split_rule": "by case (20 train, 16 val, 24 test cases; a case never straddles two splits), stratified by case label (the totals shared in proportion, largest remainders first, ties to the labels in alphabetical order); within a case label the cases grouped by scenario, shuffled with the seed and dealt through an even pattern of the label's split counts",
+  "task": "multichannel",
+  "version": 0
+}

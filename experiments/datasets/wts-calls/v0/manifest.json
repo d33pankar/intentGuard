@@ -1,0 +1,37 @@
+{
+  "label_rule": "wts-label-rule-1",
+  "leakage_report": {},
+  "provenance": {
+    "checked": "no near-duplicate or containment with any wts-synthetic v1 text, no copy of a baseline training or probe line, the opt-out rule on exactly the opt_out calls and the bare-reply rule on exactly the thin_reply calls (the worker's guards)",
+    "kept_by_both_labellers": {
+      "clear_interest": 34,
+      "contradictory": 42,
+      "explicit_rejection": 34,
+      "not_now": 41,
+      "opt_out": 34,
+      "polite_deflection": 40,
+      "thin_reply": 34,
+      "varied_style": 42
+    },
+    "labellers_agreed_with_each_other": 301,
+    "labellers_agreed_with_the_written_label": 301,
+    "labels": "the label each call was written for, kept only where two independent blind model labellers (Claude Sonnet and Claude Fable, text only, shuffled, neutral references) both gave it",
+    "provisional": "model-written and model-labelled: every number from this version says so, until two people annotate it through the tool and their version replaces it",
+    "source": "experiments/datasets/wts-calls/README.md",
+    "texts": "synthetic outbound sales calls written by a model (Claude Opus) in the slice 4.3 build session, from the annotation contract alone, with fictional institutions and people",
+    "written": {
+      "clear_interest": 34,
+      "contradictory": 42,
+      "explicit_rejection": 34,
+      "not_now": 41,
+      "opt_out": 34,
+      "polite_deflection": 40,
+      "thin_reply": 34,
+      "varied_style": 42
+    }
+  },
+  "provisional": true,
+  "rule": "seeded, stratified per scenario and label: 12 test, 6 val, 12 train of each scenario's 30",
+  "seed": 20261122,
+  "version": 0
+}

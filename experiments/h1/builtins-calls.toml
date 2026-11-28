@@ -1,0 +1,38 @@
+# H1 (experiments/h1/README.md): the two built-ins on wts-calls v0 (provisional), fixed before any
+# look: the Phase 1 baseline and zero-shot with the `direct` prompt style. Val first,
+# then test as a final run (a reproduction where the test items had their first look).
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h1/builtins-calls.toml --final
+
+name = "h1-builtins-calls"
+kind = "eval"
+description = "H1: baseline and zeroshot/direct on wts-calls v0"
+seed = 0
+
+[dataset]
+name = "wts-calls"
+version = 0
+path = "experiments/datasets/wts-calls/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "baseline"
+split = "val"
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "val"
+
+[[runs]]
+model = "baseline"
+split = "test"
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "test"

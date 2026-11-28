@@ -1,0 +1,9 @@
+# Grafana dashboard provider for the observability overlay's otel-lgtm container
+# (infra/compose.observability.yaml mounts this file and dashboards/ into its provisioning folder).
+apiVersion: 1
+providers:
+  - name: IntentGuard
+    type: file
+    options:
+      path: /otel-lgtm/grafana/conf/provisioning/dashboards/intentguard
+      foldersFromFilesStructure: false

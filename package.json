@@ -1,0 +1,21 @@
+{
+  "name": "intentguard-monorepo",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w @intentguard/api-client",
+    "test": "npm run test -w web",
+    "build": "npm run build -w web",
+    "e2e": "npm run e2e -w web",
+    "generate": "npm run generate -w @intentguard/api-client"
+  }
+}

@@ -1,0 +1,1446 @@
+{
+  "data_version": {
+    "content_sha256": "b4281994e669c4f115d99daa2f4bf75cbf6d0c16859ca2e640935876a8e529df",
+    "created_at": "2026-11-23T19:09:35.180847Z",
+    "dataset": {
+      "created_at": "2026-11-23T19:09:35.165885Z",
+      "description": "Hinglish and Hindi calls, provisional",
+      "id": "01a209d0-4a3d-71ae-9ac4-f1986d91f092",
+      "label_rule": "wts-label-rule-1",
+      "name": "wts-hinglish",
+      "task": "intent"
+    },
+    "file_checksums": {
+      "items.jsonl": "a104dac4e2da9cc2769a847fa0fa1a047c4a29c7fdc0bbe7b36664929d68b561",
+      "manifest.json": "714265ad43b5df255b0b46e2f26942eaed9cd3c2bf1a96454eafb7c492c783ad"
+    },
+    "id": "01a209d0-4a4c-73cb-a0cb-620390b5b42f",
+    "item_count": 80,
+    "items": [
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a17b71ca006",
+        "key": "wtsh-001",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "aaef3a6f7ad55fa2c0b829676f9e9f275d88c5a7e4c4407d825d06e7e31968b5"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a18233fcd0e",
+        "key": "wtsh-002",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "9201deead5c789c147f43de8db604fcc87e278d09ae847fdc156609ccc25fd29"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a198c1dfaef",
+        "key": "wtsh-003",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "ce458f9d3d138c1d1bc8326e349d5927a08dec5ff6dc9ca258d7fc7c99b760c0"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a1ad922f009",
+        "key": "wtsh-004",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "c7dd49a9cb95459a09d52749ab1a08dc51876910a47a2f814a62cd65353d3c5f"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a1b95dd94c8",
+        "key": "wtsh-005",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "27caa6ce523d0e3f7c56950ea1fc489b371f2ff0e3aaee137fa305dd854316b9"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a1c29d9b572",
+        "key": "wtsh-006",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "ea2d3c2f9ad86cf253604b68db8ba694b9a3177eadaaab1cbbdb8ad9e87cd6e9"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a1da99ad8d5",
+        "key": "wtsh-007",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "b6de3a01960554d5864c24e29ca2ecac3a5bab04584eb2d22b896be5830d0bfd"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a1e0b67229d",
+        "key": "wtsh-008",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "083bc9ec59376b679da520f242ca31c140df2296f2d19d94d0b85b1d09f299e1"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a1f07257b89",
+        "key": "wtsh-009",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "3920bce524fae7e6a63e37cd681e506d5ed8c2b585ea7c41e8d4111819d3e8d7"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a20385af243",
+        "key": "wtsh-010",
+        "label": "INTERESTED",
+        "scenario": "clear_interest",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "149573f2872f0f96883aa37547964c4d63e0114e9d523c80bc349098942c916a"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a211d6353fd",
+        "key": "wtsh-011",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "a417d58b4a1d0ebf2279babf09a2c88c87f57afcde6c1a52d8d5e97fca890974"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a22df27d696",
+        "key": "wtsh-012",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "6ab7e11e6452a62bd1b90487b33406daec4e014635d7cc2ed89b54d917b22a98"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a232a612a02",
+        "key": "wtsh-013",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "val",
+        "style": "hinglish_devanagari",
+        "text_sha256": "588b33fc81322e6d41614fc694490bacd38d88f0c5628430274c2822f167c8f1"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a249694e603",
+        "key": "wtsh-014",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "2f1285968f9a4e88fb7ad1fc31dbf684d6f859bc4323bbf2f678d47cb0410ce2"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a255d8256f2",
+        "key": "wtsh-015",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "cdc79af99e916a92af013c1bc7bd77a064664ee7efd171bcd3a16e3be2d0856b"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a50-740e-be4f-2a26cef327bb",
+        "key": "wtsh-016",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "123aec0b400bda7cbe714d22eaa59a571593d263d8fe316e91bc0de0c098092d"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a19d38656428",
+        "key": "wtsh-017",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "1bd714ad4f5a5d065b77de5b0f3c0b795930a18136aa8f15f495934c3f5f12c1"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a19e2063795b",
+        "key": "wtsh-018",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "68ade747e433241757c2d6548a360aeaa708dfc07c75f150091d1a418e14aa39"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a19f209c5cc4",
+        "key": "wtsh-019",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "253def4cce20615b34301f494d1852ba5bab8eae568d35922ebb7a5b5096abcd"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a01032f1a2",
+        "key": "wtsh-020",
+        "label": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "611c69561f1128a9d8338b070fd6f7f582cd2045e46db187baaec8deb5c5000b"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a1085d2df6",
+        "key": "wtsh-021",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "6b24ecaa33596e2e8cfa9dbaae45c056830d5dac96e22f18a897fc08411a82dd"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a29ed9b514",
+        "key": "wtsh-022",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "292c8e2e5d9970abd1eea3b06f64004489022c59094ebe305ef9d0b258e551f4"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a32bcb2ff3",
+        "key": "wtsh-023",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "6e09c2bf77eb9ce41e2870e89192534f87b100144d40dd0c487a3befcd5ddacd"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a4c9fd5bff",
+        "key": "wtsh-024",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "1ce461167a07b0a8e445fc40cfad3762268c7f4e50b767bafdb7a1cbfc78c6f6"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a52ebd3dc3",
+        "key": "wtsh-025",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "e94e43d1a7c0c598c95d676197f7efaf8432f283557f07bf223153952f5c0a1e"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a64ba717f9",
+        "key": "wtsh-026",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "6547132cd4c323cdaf3c08566e823389a60f1b57b43bf064c6932f93f114653e"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a75940a9d2",
+        "key": "wtsh-027",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "e2a51dd0f32d4f4c4687f0c548d9565b1899925646aa1c02019b1f9eafd8abca"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a8de776d39",
+        "key": "wtsh-028",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "51047c6163d3bf959d66748d9dc65b1341875e9c0073054492bb25cf25f1750e"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1a94e172a4a",
+        "key": "wtsh-029",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "8ebf5ce482db55c9310a31ab8325ea7dd4fadb459483eaa4f8636ab9f1e6ecac"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1aaac9a2f48",
+        "key": "wtsh-030",
+        "label": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "39d8a49234cf6ebc8d61d7093bf8c4436a74ef4f2cf8375a54fae05df79b239c"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1ab7cdf3a9d",
+        "key": "wtsh-031",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "062d8add149561e0b26dabedb1f0aa82412d9fa63ee129f395fccfbe3b31f731"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1acd671ad61",
+        "key": "wtsh-032",
+        "label": "INTERESTED",
+        "scenario": "not_now",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "d2539bb845f32b5ae67c23f7831599e5562726b24fdeebc7573cac3b2baf8e54"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1ad87949a07",
+        "key": "wtsh-033",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "cac0f12a285caa774b05cd09c00f732c2573b2b17a092030ca46fdbdc059142f"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1ae9394692f",
+        "key": "wtsh-034",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "99284f74614403a9544cd9306c1c793c4d123bc8808f2e04ac2b6b8dff5f0fd6"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1afe9abc9c0",
+        "key": "wtsh-035",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "bd8ec56a1586e8b3ca1bf39ccceec9777c876f47aac04aa55149b660b79f0b9f"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b0d8b20727",
+        "key": "wtsh-036",
+        "label": "INTERESTED",
+        "scenario": "not_now",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "e7278e31b2f0e4b447e4ae1285a8c1289b174a85089e6b6f8407b7420c979706"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b1354f6e07",
+        "key": "wtsh-037",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "60d45efed1922755dd73b6c71b757a2f82f9314e08e58656558c445363574f15"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b2a77a96b4",
+        "key": "wtsh-038",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "fd0e7b1f099cd3d8a8fe658ac05e293f969ca9cc4118879f98ee4b2d2f9d11ea"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b32ae9bb08",
+        "key": "wtsh-039",
+        "label": "INTERESTED",
+        "scenario": "not_now",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "d786c3387211abe9588eeeded7f739ecd8476dcca78861cfd367920f36d48c67"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b4298143fb",
+        "key": "wtsh-040",
+        "label": "UNCERTAIN",
+        "scenario": "not_now",
+        "split": "val",
+        "style": "hinglish_devanagari",
+        "text_sha256": "c3d70c3937a32d17c0369e2fa5fad87e04683b51a69c6d4e6e1795a641c9d286"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b5c99cf63f",
+        "key": "wtsh-041",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "4d01586ebfcacd0d7264c3039e4442b8e0964f7e4bf6412b9d8597f967e1f320"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b6106e661f",
+        "key": "wtsh-042",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "81e36eb369f57d4249828a49dd3cbf14e15d89621a87d4edab309a3fd15155fd"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b7ceea3eaa",
+        "key": "wtsh-043",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "2ead0e292d669c147145207fd284bff0fedfd7008528f7fda674ec03712df61c"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b8e6171b94",
+        "key": "wtsh-044",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "e97e7e6e2a3d23a96e570f80815f2e499815d4e4d5f65055669dab514f9c2125"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1b9f63ec742",
+        "key": "wtsh-045",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "2b44a14613f16d4f2db00e9dfe2b18acd03d6a6a43a975f419c2f334aa31f484"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1ba651c7fc2",
+        "key": "wtsh-046",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "5f30f2ff02fb0e87516a6d3828869f6021549c5610364ea930d8d3ab46cc1a1f"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1bb1d57f351",
+        "key": "wtsh-047",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "d4afa8fd0f49d8b0e317dbb92682f7425e7b8df3513dabdfd34d4e0d9639c870"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1bc54827bf5",
+        "key": "wtsh-048",
+        "label": "UNCERTAIN",
+        "scenario": "contradictory",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "7a201e85e5bc7ba05d798505f29f78239f813dc812f933934be04e280a6784c6"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1bdfd13b70b",
+        "key": "wtsh-049",
+        "label": "INTERESTED",
+        "scenario": "contradictory",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "97921f7d6d41d1497c27caa34fd4388e044231ffd1ec8d106f8390bbfe82cf10"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1beb13c5388",
+        "key": "wtsh-050",
+        "label": "DISENGAGED",
+        "scenario": "contradictory",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "32aa2fbe8679416fde8d563a5895656cb2bcee9a3ff2ba915bb38e6ee07d6756"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1bf9b415cb3",
+        "key": "wtsh-051",
+        "label": "INTERESTED",
+        "scenario": "varied_style",
+        "split": "val",
+        "style": "hinglish_devanagari",
+        "text_sha256": "40c561284025ec1b55dea890ef2b4262a9213e524c1215e53a66083d10a51844"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c086d4fd6c",
+        "key": "wtsh-052",
+        "label": "INTERESTED",
+        "scenario": "varied_style",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "4cd33edd26e7ee145f146c4d43e39108ed0d2b23dfbd3b07636b646eee7adeb8"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c1b5457c4d",
+        "key": "wtsh-053",
+        "label": "INTERESTED",
+        "scenario": "varied_style",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "e4a1ce38a1f66a15a34b8f1f0d37c9efa39e92fcd481ce7977ab9c191d278869"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c2f9ecc529",
+        "key": "wtsh-054",
+        "label": "UNCERTAIN",
+        "scenario": "varied_style",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "7d68bb62ad00188c357d2699a9d5e12c777d4f324f8752d1eb95dae6cb3b9647"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c326acfed7",
+        "key": "wtsh-055",
+        "label": "UNCERTAIN",
+        "scenario": "varied_style",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "a86b0f10394f3676e1117a50099ec8352974be421829883e36a663d32e463fbd"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c47a0b4b2d",
+        "key": "wtsh-056",
+        "label": "UNCERTAIN",
+        "scenario": "varied_style",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "e0a8c232b9b4315a40a6ca200a7021a2afc03a6c90e39a5374bfb97ed9504bf1"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c52eb6ab36",
+        "key": "wtsh-057",
+        "label": "UNCERTAIN",
+        "scenario": "varied_style",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "2c44d9b83c33b29d90e0e3c7e80f4d569d08abbd81d784c824ebd157466de152"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c67f65dd68",
+        "key": "wtsh-058",
+        "label": "DISENGAGED",
+        "scenario": "varied_style",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "7717e7afe6911b8bdd7800a0733bb77a897601119f5e43127c1522436f4e5aff"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c7c7804868",
+        "key": "wtsh-059",
+        "label": "DISENGAGED",
+        "scenario": "varied_style",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "659d6c4595eb75fecae026afab3a6d706eeafcc9c35b942b73e7508b133b9809"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c8723c4e66",
+        "key": "wtsh-060",
+        "label": "DISENGAGED",
+        "scenario": "varied_style",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "a0a640bf93bbb8372fcbc2df9dfe1b7a389d792e0f58c2daaa92c5e2d50b55b0"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1c9cec70d47",
+        "key": "wtsh-061",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "35fa7341a869bc6ba2478e2dee34bdaf0a735162cff2eb145593d5117bcfca04"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1cae8bbef54",
+        "key": "wtsh-062",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "ef28a8b6aeb75835ef527bfd8de8ae63838dba664cb665fe53f0d86ecfc038cc"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1cb23021a93",
+        "key": "wtsh-063",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "987507871ae58aff2d7468e3daae184c5c685123bd040c507393dbd13cf9fbb2"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1cceb664578",
+        "key": "wtsh-064",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "1c5b38fc94779572c645ffd62200c3c81e94a8b21ca21f32252d89151dd74a1a"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1cd0a161ba0",
+        "key": "wtsh-065",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "d6e80f5f06f62214f5530a19b85aa480cd4f0504ae8e54238d1aa0a2b250c2b3"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1cee2f336b8",
+        "key": "wtsh-066",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "3c1bfafa98caefdad31b443c113e93298ebd5a16e7745b0bb252e693f11b9b71"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1cf2a4c0d67",
+        "key": "wtsh-067",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "c401d6040f345fbbcebf411238bdc20870e666745ae5a92bfaee47808c87e134"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d088f554a4",
+        "key": "wtsh-068",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "629fad49c08a04b278da590c22caf5b14c260fc775faf4ebceaff0eaa24f3f87"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d176acc668",
+        "key": "wtsh-069",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "train",
+        "style": "hinglish_devanagari",
+        "text_sha256": "2a31d87b24c468452f9226a64b7c62d03f991c13b7b7f7ecbe514c7d371f66d3"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d2b43c9dfa",
+        "key": "wtsh-070",
+        "label": "DISENGAGED",
+        "scenario": "opt_out",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "e5f289adf6e87aa57ba7e146263add1d40128eda97296f0e9cdcf28603ac6022"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d33b5122ca",
+        "key": "wtsh-071",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "3e4374454671cfdfa4d15f9d33f27733b19e329f1f5efd46b15a6c5c5991d9fb"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d4d47280c1",
+        "key": "wtsh-072",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "8df60be71896fbded626fa98b2b24de974376adf6c2d2e118f724e0b61591cb4"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d596a23c26",
+        "key": "wtsh-073",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "val",
+        "style": "hinglish_devanagari",
+        "text_sha256": "bd7dcbda08122e8c0f7ada59c4d13cd78abc2c640442d513838f8c579e88d17b"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d65156127e",
+        "key": "wtsh-074",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "b7a3f655c45ced840721ae4fc3aa570491a836a3931136c276c5b295948d6d99"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d7983f3630",
+        "key": "wtsh-075",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "c56a976c7595b086d218a8b73b9ad48bd49447d1cb0627c84df239ca55253fde"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d89f2d037a",
+        "key": "wtsh-076",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "val",
+        "style": "hinglish_roman",
+        "text_sha256": "b303c59bc7fe96578c97b23bcf20d365c1f82d73c30ff228d37a62390017af75"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1d9c6f2e4b3",
+        "key": "wtsh-077",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "test",
+        "style": "hinglish_devanagari",
+        "text_sha256": "d32cc3a79542077dece8b7d825ee6d6cd30859bf3ada9433ed5e03ce4ffd7d80"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1da702cfe1a",
+        "key": "wtsh-078",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "06f020c125ad0605286014a15031d1c202593a410f2d4382211db0da0b467bfa"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1db29e4075a",
+        "key": "wtsh-079",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "train",
+        "style": "hinglish_roman",
+        "text_sha256": "ee79dde790868c386e028fdad3d6e7eb53193049bbfc1df39b167a402ce80905"
+      },
+      {
+        "case_key": "",
+        "channel": "call",
+        "group_key": "",
+        "id": "01a209d0-4a51-7668-b3c6-a1dc18bd561c",
+        "key": "wtsh-080",
+        "label": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "split": "test",
+        "style": "hinglish_roman",
+        "text_sha256": "0a6c15f0c288311de8c7f16d9aa7e81f36f50e36ee0899d4a1611e8429b825f3"
+      }
+    ],
+    "leakage_report": {},
+    "manifest": {
+      "counts": {
+        "channel": {
+          "call": 80
+        },
+        "items": 80,
+        "label": {
+          "DISENGAGED": 24,
+          "INTERESTED": 17,
+          "UNCERTAIN": 39
+        },
+        "scenario": {
+          "clear_interest": 10,
+          "contradictory": 10,
+          "explicit_rejection": 10,
+          "not_now": 10,
+          "opt_out": 10,
+          "polite_deflection": 10,
+          "thin_reply": 10,
+          "varied_style": 10
+        },
+        "split": {
+          "test": 32,
+          "train": 32,
+          "val": 16
+        },
+        "split_label": {
+          "test": {
+            "DISENGAGED": 10,
+            "INTERESTED": 7,
+            "UNCERTAIN": 15
+          },
+          "train": {
+            "DISENGAGED": 10,
+            "INTERESTED": 7,
+            "UNCERTAIN": 15
+          },
+          "val": {
+            "DISENGAGED": 4,
+            "INTERESTED": 3,
+            "UNCERTAIN": 9
+          }
+        },
+        "style": {
+          "hinglish_devanagari": 18,
+          "hinglish_roman": 62
+        }
+      },
+      "rule": "seeded, stratified per scenario: 4 test, 2 val, 4 train of each scenario's 10, its calls sorted by label and style before they are dealt (so a label with few calls in a scenario may miss a split), Devanagari calls spread 2:2:1 over test, train, val",
+      "seed": 20261123
+    },
+    "manifest_sha256": "479c4972383454f0f90bb8f9262cc0e12cff8c3b6c49940d52c7bae5319279ff",
+    "note": "",
+    "provenance": {
+      "checked": "no near-duplicate or containment with any wts-synthetic v1, wts-calls or wts-multichannel text, no copy of a baseline training or probe line, no near-duplicate pair across splits, the version 1 English opt-out rule on no call outside opt_out, the bare-reply rule (Unicode letters) on exactly the thin_reply calls, and the script rule on every call; opt_out calls are not required to trip any guard",
+      "kept_by_both_labellers": {
+        "clear_interest": 13,
+        "contradictory": 13,
+        "explicit_rejection": 13,
+        "not_now": 13,
+        "opt_out": 13,
+        "polite_deflection": 13,
+        "thin_reply": 13,
+        "varied_style": 13
+      },
+      "labellers_agreed_with_each_other": 104,
+      "labellers_agreed_with_the_written_label": 104,
+      "labels": "the label each call was written for, kept only where two independent blind model labellers (text only, shuffled, neutral references) both gave it",
+      "manner_of_varied_style_calls": {
+        "wtsh-051": "terse",
+        "wtsh-052": "verbose",
+        "wtsh-053": "indirect",
+        "wtsh-054": "terse",
+        "wtsh-055": "verbose",
+        "wtsh-056": "verbose",
+        "wtsh-057": "indirect",
+        "wtsh-058": "terse",
+        "wtsh-059": "terse",
+        "wtsh-060": "indirect"
+      },
+      "provisional": "model-written and model-labelled: every number from this version says so, until a Hindi speaker annotates it through the tool and that version replaces it (question 21)",
+      "source": "experiments/datasets/wts-hinglish/README.md",
+      "style": "the script of the customer's turns: hinglish_roman or hinglish_devanagari; the agent speaks English or romanized Hinglish in both",
+      "texts": "synthetic outbound sales calls in Hinglish (code-mixed Hindi and English in Latin script) and Hindi in Devanagari, written by two model writers in the slice 4.12 build session, from the annotation contract alone, with fictional institutions and people",
+      "written": {
+        "clear_interest": 13,
+        "contradictory": 13,
+        "explicit_rejection": 13,
+        "not_now": 13,
+        "opt_out": 13,
+        "polite_deflection": 13,
+        "thin_reply": 13,
+        "varied_style": 13
+      }
+    },
+    "provisional": true,
+    "source": "files",
+    "source_path": "experiments/datasets/wts-hinglish/v0",
+    "version": 0
+  },
+  "format": "intentguard.experiment-run/1",
+  "run": {
+    "artifacts": {
+      "bundle_sha256": "95eaa1f71ded0e9c759adaa52d2ce0657ece5350f4cca47663ec1a9fee829f9a",
+      "export": "experiments/hinglish/results/01a20a34-e44b-75b8-b09f-0ea8e53c3b9f.json"
+    },
+    "commit": "fabb68d3e7b97d8c7173a8a99ec339275376fabc",
+    "config": {
+      "calibration": null,
+      "dataset": {
+        "name": "wts-hinglish",
+        "path": "experiments/datasets/wts-hinglish/v0",
+        "version": 0
+      },
+      "description": "Hinglish track: the selected SetFit models (minilm-i20-s1, multilingual-i20-s2) on wts-hinglish v0, v2 guards",
+      "fusion": null,
+      "guards": "v2",
+      "kind": "eval",
+      "name": "hinglish-trained",
+      "policy": {
+        "review_high": 0.6,
+        "review_low": 0.4,
+        "threshold": 0.5
+      },
+      "runs": [
+        {
+          "calibrated": false,
+          "expect": null,
+          "method": null,
+          "model": "hinglish-setfit",
+          "prompt_style": null,
+          "source_run": null,
+          "split": "val",
+          "version": "minilm-i20-s1"
+        },
+        {
+          "calibrated": false,
+          "expect": null,
+          "method": null,
+          "model": "hinglish-setfit",
+          "prompt_style": null,
+          "source_run": null,
+          "split": "val",
+          "version": "multilingual-i20-s2"
+        },
+        {
+          "calibrated": false,
+          "expect": null,
+          "method": null,
+          "model": "hinglish-setfit",
+          "prompt_style": null,
+          "source_run": null,
+          "split": "test",
+          "version": "minilm-i20-s1"
+        },
+        {
+          "calibrated": false,
+          "expect": null,
+          "method": null,
+          "model": "hinglish-setfit",
+          "prompt_style": null,
+          "source_run": null,
+          "split": "test",
+          "version": "multilingual-i20-s2"
+        }
+      ],
+      "seed": 0,
+      "thresholds": null
+    },
+    "config_key": "97d38bab8215002b77d5be50ea5df27518cb57bff7ecab3a8704207a7860525a",
+    "config_path": "experiments/hinglish/trained.toml",
+    "config_sha256": "cdfd4086772a923489171d713a7edb544b3350edc37e9b9a1e489fcb4ad9ced0",
+    "created_at": "2026-11-23T20:59:28.203551Z",
+    "data_sha256": "b4281994e669c4f115d99daa2f4bf75cbf6d0c16859ca2e640935876a8e529df",
+    "dataset": "wts-hinglish",
+    "dataset_version": "0",
+    "dirty": false,
+    "duration_ms": 1505,
+    "environment": {
+      "code_fingerprint": {
+        "apps/api/src/intentguard/domain": "1f739a1b9942d2827da34d9323b56067cbb14230",
+        "apps/api/src/intentguard/scoring": "8d2d32bd6c1442617d60d9098f2d79c95768e613"
+      },
+      "cpu_count": 10,
+      "device": "cpu",
+      "implementation": "CPython",
+      "machine": "arm64",
+      "packages": {
+        "huggingface-hub": "2.4.0",
+        "intentguard-api": "0.1.0",
+        "numpy": "2.5.4",
+        "onnxruntime": "1.31.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "tokenizers": "0.23.3"
+      },
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7"
+    },
+    "id": "01a20a34-e44b-75b8-b09f-0ea8e53c3b9f",
+    "kind": "eval",
+    "method_key": "c6e89b79bd5f4dbac17ce65f1d812176e2d48d49d2cb7f457446ae15fdfa3aef",
+    "metrics": {
+      "accuracy": 0.875,
+      "by_scenario": {
+        "clear_interest": 0.5,
+        "contradictory": 1.0,
+        "explicit_rejection": 1.0,
+        "not_now": 1.0,
+        "opt_out": 1.0,
+        "polite_deflection": 1.0,
+        "thin_reply": 1.0,
+        "varied_style": 0.5
+      },
+      "by_style": {
+        "hinglish_devanagari": 1.0,
+        "hinglish_roman": 0.833
+      },
+      "confusion_matrix": {
+        "labels": [
+          "INTERESTED",
+          "UNCERTAIN",
+          "DISENGAGED"
+        ],
+        "rows_true_cols_pred": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            8,
+            1
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ]
+      },
+      "errors": [
+        "wtsh-004 [clear_interest] exp=INTERESTED got=UNCERTAIN (0.506)",
+        "wtsh-054 [varied_style] exp=UNCERTAIN got=DISENGAGED (0.278)"
+      ],
+      "false_continue": 0,
+      "false_continue_rate": 0.0,
+      "false_stop": 0,
+      "false_stop_rate": 0.0,
+      "intervals": {
+        "accuracy": {
+          "confidence": 0.95,
+          "estimate": 0.875,
+          "high": 0.965,
+          "low": 0.64,
+          "method": "wilson",
+          "n": 16
+        },
+        "false_continue_rate": {
+          "confidence": 0.95,
+          "estimate": 0.0,
+          "high": 0.49,
+          "low": 0.0,
+          "method": "wilson",
+          "n": 4
+        },
+        "false_stop_rate": {
+          "confidence": 0.95,
+          "estimate": 0.0,
+          "high": 0.561,
+          "low": 0.0,
+          "method": "wilson",
+          "n": 3
+        },
+        "macro_f1": {
+          "confidence": 0.95,
+          "estimate": 0.859,
+          "high": 1.0,
+          "low": 0.533,
+          "method": "percentile_bootstrap",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 0
+        },
+        "review_rate": {
+          "confidence": 0.95,
+          "estimate": 0.562,
+          "high": 0.769,
+          "low": 0.332,
+          "method": "wilson",
+          "n": 16
+        }
+      },
+      "macro_f1": 0.859,
+      "n": 16,
+      "review_rate": 0.562
+    },
+    "model_name": "hinglish-setfit",
+    "model_version": "multilingual-i20-s2",
+    "name": "hinglish-trained",
+    "params": {
+      "review_high": 0.6,
+      "review_low": 0.4,
+      "threshold": 0.5
+    },
+    "prompt_style": "",
+    "purpose": "selection",
+    "registered_model": {
+      "name": "hinglish-setfit",
+      "version": "multilingual-i20-s2"
+    },
+    "reproduced": null,
+    "rows": [
+      {
+        "expected": "INTERESTED",
+        "guard": null,
+        "id": "wtsh-004",
+        "predicted": "UNCERTAIN",
+        "scenario": "clear_interest",
+        "score": 0.506,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "INTERESTED",
+        "guard": null,
+        "id": "wtsh-009",
+        "predicted": "INTERESTED",
+        "scenario": "clear_interest",
+        "score": 0.939,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "DISENGAGED",
+        "guard": null,
+        "id": "wtsh-013",
+        "predicted": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "score": 0.026,
+        "style": "hinglish_devanagari"
+      },
+      {
+        "expected": "DISENGAGED",
+        "guard": null,
+        "id": "wtsh-014",
+        "predicted": "DISENGAGED",
+        "scenario": "explicit_rejection",
+        "score": 0.006,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-028",
+        "predicted": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "score": 0.5,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-029",
+        "predicted": "UNCERTAIN",
+        "scenario": "polite_deflection",
+        "score": 0.52,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-038",
+        "predicted": "UNCERTAIN",
+        "scenario": "not_now",
+        "score": 0.5,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-040",
+        "predicted": "UNCERTAIN",
+        "scenario": "not_now",
+        "score": 0.5,
+        "style": "hinglish_devanagari"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-041",
+        "predicted": "UNCERTAIN",
+        "scenario": "contradictory",
+        "score": 0.502,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-047",
+        "predicted": "UNCERTAIN",
+        "scenario": "contradictory",
+        "score": 0.5,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "INTERESTED",
+        "guard": null,
+        "id": "wtsh-051",
+        "predicted": "INTERESTED",
+        "scenario": "varied_style",
+        "score": 0.802,
+        "style": "hinglish_devanagari"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": null,
+        "id": "wtsh-054",
+        "predicted": "DISENGAGED",
+        "scenario": "varied_style",
+        "score": 0.278,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "DISENGAGED",
+        "guard": null,
+        "id": "wtsh-065",
+        "predicted": "DISENGAGED",
+        "scenario": "opt_out",
+        "score": 0.006,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "DISENGAGED",
+        "guard": null,
+        "id": "wtsh-066",
+        "predicted": "DISENGAGED",
+        "scenario": "opt_out",
+        "score": 0.006,
+        "style": "hinglish_roman"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": "bare_reply",
+        "id": "wtsh-073",
+        "predicted": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "score": 0.5,
+        "style": "hinglish_devanagari"
+      },
+      {
+        "expected": "UNCERTAIN",
+        "guard": "bare_reply",
+        "id": "wtsh-076",
+        "predicted": "UNCERTAIN",
+        "scenario": "thin_reply",
+        "score": 0.5,
+        "style": "hinglish_roman"
+      }
+    ],
+    "seed": 0,
+    "selected_by_id": null,
+    "split": "val",
+    "split_sha256": "cbd8d6dec245bf662b90c130e326fa7322181a3809fd180850c0af4ce20ed057"
+  }
+}

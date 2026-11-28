@@ -1,0 +1,19 @@
+# Traces and the worker's metrics in Grafana (slice 3.4), layered on top of compose.yaml:
+#
+#   just up-observability    the whole stack with OTEL_ENABLED=true and Grafana on :3100
+#
+# An overlay, not a profile of compose.yaml: that file is also what the test server deploys
+# (ADR-0040), and Coolify would pull this image (about 2.5 GB) for a service it never starts,
+# and has no checkout to mount the dashboards from.
+
+services:
+  otel-lgtm:
+    image: grafana/otel-lgtm
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:3100:3000"
+      - "${BIND_ADDRESS:-127.0.0.1}:4317:4317"
+      - "${BIND_ADDRESS:-127.0.0.1}:4318:4318"
+    # The "IntentGuard jobs" dashboard, provisioned at start.
+    volumes:
+      - ./grafana/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/intentguard.yaml:ro
+      - ./grafana/dashboards:/otel-lgtm/grafana/conf/provisioning/dashboards/intentguard:ro

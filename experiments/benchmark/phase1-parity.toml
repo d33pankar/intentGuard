@@ -1,0 +1,71 @@
+# Phase 1 parity: the eight rows docs/benchmark-results.md published on 2026-10-30,
+# baseline and zero-shot (direct, literal and role), each on val and on test of the
+# frozen benchmark, with the figures each must reproduce.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/benchmark/phase1-parity.toml --final
+#
+# The first run with --final in a database records the test rows as their final runs,
+# each following its val row. Every later run reproduces them, and fails on any
+# difference. The zero-shot rows need the cached model (about 740 MB under
+# MODEL_CACHE_DIR) and are skipped with a notice without it.
+
+name = "phase1-parity"
+kind = "eval"
+description = "The Phase 1 benchmark numbers published on 2026-10-30 (docs/benchmark-results.md)"
+seed = 0
+
+[dataset]
+name = "wts-synthetic"
+version = 1
+path = "datasets/synthetic"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "baseline"
+split = "val"
+expect = { accuracy = 0.824, macro_f1 = 0.798, false_stop = 0, false_continue = 0, review_rate = 0.471 }
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "val"
+expect = { accuracy = 0.588, macro_f1 = 0.615, false_stop = 0, false_continue = 0, review_rate = 0.118 }
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "literal"
+split = "val"
+expect = { accuracy = 0.588, macro_f1 = 0.635, false_stop = 0, false_continue = 0, review_rate = 0.353 }
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "role"
+split = "val"
+expect = { accuracy = 0.647, macro_f1 = 0.645, false_stop = 0, false_continue = 0, review_rate = 0.176 }
+
+[[runs]]
+model = "baseline"
+split = "test"
+expect = { accuracy = 0.652, macro_f1 = 0.582, false_stop = 0, false_continue = 0, review_rate = 0.565 }
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "direct"
+split = "test"
+expect = { accuracy = 0.478, macro_f1 = 0.513, false_stop = 1, false_continue = 0, review_rate = 0.087 }
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "literal"
+split = "test"
+expect = { accuracy = 0.478, macro_f1 = 0.483, false_stop = 0, false_continue = 0, review_rate = 0.130 }
+
+[[runs]]
+model = "zeroshot"
+prompt_style = "role"
+split = "test"
+expect = { accuracy = 0.522, macro_f1 = 0.528, false_stop = 0, false_continue = 0, review_rate = 0.174 }

@@ -1,0 +1,172 @@
+# Single origin for the web app and the API. Locally: http://localhost:8080, or CADDY_PORT from
+# .env. On the test server Coolify's Traefik terminates TLS and sends the domain here (ADR-0040).
+#
+# The client's address (ADR-0040). Whoever connects from a private address is a proxy of ours
+# (Traefik, Docker's own gateway) and nobody else is, so a forwarding header counts only when
+# such a peer sent it. Caddy works the address out once, hands it to the application in
+# `X-Real-IP`, which it always writes over, and the application reads nothing else
+# (TRUSTED_CLIENT_IP_HEADER). Which header names the client is TRUSTED_EDGE's to say:
+#
+#   proxy (the default)  `X-Forwarded-For`, read from the right: the first address that is not
+#                        a proxy's is the client. An entry a browser forged sits to the left of
+#                        that one and is never reached.
+#   cloudflare           `CF-Connecting-IP`, and the visitor's scheme from `CF-Visitor`. Only
+#                        once Cloudflare's tunnel is the one way in (80 and 443 closed): while
+#                        Traefik answers the internet, anybody can send these two headers.
+#                        Traefik drops what the tunnel says in `X-Forwarded-*` (it trusts no
+#                        peer) and writes its own, so behind the tunnel `X-Forwarded-For` holds
+#                        a bridge address and `X-Forwarded-Proto` says http.
+#
+# A value that is neither names a snippet that does not exist, and Caddy does not start.
+(client_proxy) {
+	client_ip_headers X-Forwarded-For
+}
+
+(client_cloudflare) {
+	client_ip_headers CF-Connecting-IP
+}
+
+(scheme_proxy) {
+	# The proxy in front says what the visitor used (`X-Forwarded-Proto`), and `reverse_proxy`
+	# passes a trusted peer's value on.
+}
+
+(scheme_cloudflare) {
+	@visitor_https header_regexp CF-Visitor `"scheme"\s*:\s*"https"`
+	request_header @visitor_https X-Forwarded-Proto https
+}
+
+{
+	servers {
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+		import client_{$TRUSTED_EDGE:proxy}
+
+		# Without these, a client that opens a connection and sends nothing, or sends a request
+		# a byte at a time, holds its place for as long as it likes. Ten seconds for a request's
+		# headers. Ten minutes for the whole request, its body included: what the largest
+		# upload (a 50 MiB batch file, ADR-0025) takes on a line of 0.7 Mbit/s. Both count only
+		# while the request is read; the answer may take as long as it takes. No `write`
+		# timeout: it would cut the event stream, which the API ends after five minutes
+		# (`core/sse.py`).
+		timeouts {
+			read_header 10s
+			read_body 10m
+		}
+	}
+}
+
+(api) {
+	reverse_proxy api:8000 {
+		header_up X-Request-Id {http.request.uuid}
+		header_up X-Real-IP {client_ip}
+	}
+}
+
+:80 {
+	encode zstd gzip
+
+	# In the order written: `route` keeps it, where Caddy would otherwise sort.
+	route {
+		import scheme_{$TRUSTED_EDGE:proxy}
+
+		# Every answer's security headers (slice 5.4). The web app's pages had none: Next.js
+		# sets none, and Django's never reached them. They are written when the answer is
+		# (`>`; a `-` defers the whole block), over whatever the upstream said, and on Caddy's
+		# own refusals below too. The values are the ones Django sends, so an API answer reads
+		# as it did, and `tests/unit/test_edge_headers.py` holds this file to them: change them
+		# in both places. `Permissions-Policy` is new everywhere: these features, which no page
+		# of ours asks for, for no origin at all.
+		header {
+			>X-Content-Type-Options nosniff
+			>Referrer-Policy strict-origin-when-cross-origin
+			>Cross-Origin-Opener-Policy same-origin
+			>Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+			# What runs behind this proxy is nobody's business: uvicorn's `Server` (Caddy's
+			# own goes with it) and Next.js's `X-Powered-By`.
+			-Server
+			-X-Powered-By
+		}
+		# Framing is the one header an upstream decides for itself: `?` sets it only where
+		# the upstream said nothing, which is every page of the web app. The admin shows a
+		# related object's list or form in a frame of its own origin: Unfold marks those two
+		# views SAMEORIGIN, Django says DENY everywhere else, and written over with DENY those
+		# dialogs would stay empty (`tests/api/test_admin_frames.py`).
+		header ?X-Frame-Options DENY
+
+		# A path is matched below with its dot segments resolved, and sent on as it was written.
+		# Django routes what was written (`/internal/admin/<id>/change/` takes any text as the
+		# id, `..` included), so a path that reads one way here and another way there is refused:
+		# a `.` or `..` segment, or a backslash, encoded or not. No browser sends one.
+		@unclean expression `{http.request.uri.path}.matches('(^|/)[.]{1,2}(/|$)|[\\\\]')`
+		respond @unclean 400
+
+		handle /api/* {
+			# The largest body the API takes is a 50 MiB batch file (ADR-0025); anything
+			# bigger is refused here, before it reaches the API or its temporary files.
+			request_body {
+				max_size 60MB
+			}
+			import api
+		}
+
+		# The admin's and the API docs' static files (WhiteNoise): open, as the docs are.
+		handle /internal/static/* {
+			import api
+		}
+
+		# The admin, and anything else that is ever mounted under /internal/: fenced. Three
+		# refusals, each a 404, the answer an unknown path gets:
+		#
+		# 1. A request that a proxy passed on for a private address. A proxy in front that loses
+		#    the client's address makes the client look private (an IPv6 visitor behind Docker's
+		#    userland proxy, the tunnel before TRUSTED_EDGE says cloudflare). Any header a proxy
+		#    adds marks the request, not only the one that names the client.
+		# 2. An address that is not in ADMIN_ALLOWED_CIDRS (private ranges unless set).
+		# 3. A private client that did not ask for this machine by name. What comes from outside
+		#    asks for the public name, whoever hands it over and whatever headers are left on
+		#    it: cloudflared reaches the published port from the very address an SSH tunnel
+		#    does. A browser on this machine, or at the near end of an SSH tunnel, asks for
+		#    localhost.
+		#
+		# So by default the admin answers http://localhost:<port>/internal/admin/ on this machine
+		# and through an SSH tunnel to the published port, and nothing that came through Traefik
+		# or Cloudflare. A public address listed in ADMIN_ALLOWED_CIDRS is let in at the public
+		# name, on the word of the proxy that names it.
+		handle /internal/* {
+			route {
+				@passed_on_for_a_private_address {
+					client_ip private_ranges
+					expression `header({'X-Forwarded-For': '*'}) || header({'X-Forwarded-Proto': '*'}) || header({'X-Forwarded-Host': '*'}) || header({'X-Real-IP': '*'}) || header({'Forwarded': '*'}) || header({'Via': '*'}) || header({'CF-Connecting-IP': '*'}) || header({'CF-Visitor': '*'}) || header({'CF-Ray': '*'}) || header({'CDN-Loop': '*'}) || header({'True-Client-IP': '*'})`
+				}
+				respond @passed_on_for_a_private_address 404
+
+				@not_listed not client_ip {$ADMIN_ALLOWED_CIDRS:private_ranges}
+				respond @not_listed 404
+
+				@private_but_not_by_this_machines_name {
+					client_ip private_ranges
+					not host localhost *.localhost 127.0.0.1 ::1
+				}
+				respond @private_but_not_by_this_machines_name 404
+
+				import api
+			}
+		}
+
+		handle {
+			# The web app's answers get the `Strict-Transport-Security` that Django puts on its
+			# own (`config/settings/prod.py`: 30 days, subdomains included), and when Django
+			# does: only for a visitor who came over https, on the word of a proxy of ours.
+			# That word is the `X-Forwarded-Proto` a peer with a private address sent, which
+			# `reverse_proxy` passes on and Django reads; what any other peer sends in it
+			# counts for nothing, there or here. Django's own answers keep Django's header.
+			@over_https {
+				remote_ip private_ranges
+				header X-Forwarded-Proto https
+			}
+			header @over_https >Strict-Transport-Security "max-age=2592000; includeSubDomains"
+			reverse_proxy web:3000
+		}
+	}
+}

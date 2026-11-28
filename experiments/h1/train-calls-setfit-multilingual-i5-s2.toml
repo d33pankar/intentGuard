@@ -1,0 +1,29 @@
+# H1 selection grid (experiments/h1/README.md) on wts-calls v0 (provisional): SetFit on
+# paraphrase-multilingual-MiniLM-L12-v2, 5 pairs per item, seed 2.
+#
+#     just train experiments/h1/train-calls-setfit-multilingual-i5-s2.toml --probe
+
+name = "h1-train-calls-setfit-multilingual-i5-s2"
+kind = "train"
+description = "H1 grid: setfit, paraphrase-multilingual-MiniLM-L12-v2, num_iterations 5, seed 2, on wts-calls v0"
+seed = 0
+
+[dataset]
+name = "wts-calls"
+version = 0
+path = "experiments/datasets/wts-calls/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[model]
+name = "h1-calls-setfit"
+version = "multilingual-i5-s2"
+
+[train]
+rung = "setfit"
+base_model = "paraphrase-multilingual-minilm-l12-v2"
+num_iterations = 5
+seed = 2

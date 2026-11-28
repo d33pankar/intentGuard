@@ -1,0 +1,40 @@
+{
+  "label_rule": "wts-label-rule-1",
+  "leakage_report": {},
+  "provenance": {
+    "composed_from": {
+      "wts-calls": {
+        "items": 240,
+        "items_sha256": "fc5bf2e4caa813969909cc01b5231fa35579436e2e9e07901b3c835862a957ee",
+        "manifest_sha256": "587b8b2b17c99ea9e0b4f8b2fb5ba9a9ffa97ab43688cf1399ececf432fb8ec5",
+        "source": "experiments/datasets/wts-calls/README.md",
+        "splits": {
+          "test": 96,
+          "train": 96,
+          "val": 48
+        },
+        "version": 0
+      },
+      "wts-hinglish": {
+        "items": 80,
+        "items_sha256": "a104dac4e2da9cc2769a847fa0fa1a047c4a29c7fdc0bbe7b36664929d68b561",
+        "manifest_sha256": "714265ad43b5df255b0b46e2f26942eaed9cd3c2bf1a96454eafb7c492c783ad",
+        "source": "experiments/datasets/wts-hinglish/README.md",
+        "splits": {
+          "test": 32,
+          "train": 32,
+          "val": 16
+        },
+        "version": 0
+      }
+    },
+    "labels": "each source's own: the label a model writer wrote the call for, kept only where two independent blind model labellers both gave it",
+    "provisional": "model-written and model-labelled: every number from this version says so, until a Hindi speaker annotates the Hinglish calls and people annotate the others through the tool (open questions 1 and 21)",
+    "source": "experiments/datasets/wts-calls-hinglish/README.md",
+    "style": "as the sources have it: `hinglish_roman` or `hinglish_devanagari` on every Hinglish call, a manner (`terse`, `verbose`, `code_mixed`, `indirect`) on the `wts-calls` varied-style calls, none on the other `wts-calls` calls",
+    "texts": "the two sources' texts, unchanged"
+  },
+  "provisional": true,
+  "rule": "no new split: every item keeps the split of its source version, so the composite's train, val and test are its sources' train, val and test; written for training on both and selecting on the Hinglish val items, and its test split is never read for training or selection",
+  "version": 0
+}

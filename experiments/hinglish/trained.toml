@@ -1,0 +1,42 @@
+# Hinglish track (experiments/hinglish/README.md) on wts-hinglish v0 (provisional): the two
+# SetFit models selected on the Hinglish val items (README "Selection"), registered from their
+# train configs as the project's candidates and scored by their bundles, with the v2 guards.
+# Val first, then test as a final run.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/hinglish/trained.toml --final
+
+name = "hinglish-trained"
+kind = "eval"
+description = "Hinglish track: the selected SetFit models (minilm-i20-s1, multilingual-i20-s2) on wts-hinglish v0, v2 guards"
+seed = 0
+guards = "v2"
+
+[dataset]
+name = "wts-hinglish"
+version = 0
+path = "experiments/datasets/wts-hinglish/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[[runs]]
+model = "hinglish-setfit"
+version = "minilm-i20-s1"
+split = "val"
+
+[[runs]]
+model = "hinglish-setfit"
+version = "multilingual-i20-s2"
+split = "val"
+
+[[runs]]
+model = "hinglish-setfit"
+version = "minilm-i20-s1"
+split = "test"
+
+[[runs]]
+model = "hinglish-setfit"
+version = "multilingual-i20-s2"
+split = "test"

@@ -1,0 +1,50 @@
+{
+  "label_rule": "wts-label-rule-1",
+  "leakage_report": {},
+  "provenance": {
+    "checked": "no near-duplicate or containment with any wts-synthetic v1, wts-calls or wts-multichannel text, no copy of a baseline training or probe line, no near-duplicate pair across splits, the version 1 English opt-out rule on no call outside opt_out, the bare-reply rule (Unicode letters) on exactly the thin_reply calls, and the script rule on every call; opt_out calls are not required to trip any guard",
+    "kept_by_both_labellers": {
+      "clear_interest": 13,
+      "contradictory": 13,
+      "explicit_rejection": 13,
+      "not_now": 13,
+      "opt_out": 13,
+      "polite_deflection": 13,
+      "thin_reply": 13,
+      "varied_style": 13
+    },
+    "labellers_agreed_with_each_other": 104,
+    "labellers_agreed_with_the_written_label": 104,
+    "labels": "the label each call was written for, kept only where two independent blind model labellers (text only, shuffled, neutral references) both gave it",
+    "manner_of_varied_style_calls": {
+      "wtsh-051": "terse",
+      "wtsh-052": "verbose",
+      "wtsh-053": "indirect",
+      "wtsh-054": "terse",
+      "wtsh-055": "verbose",
+      "wtsh-056": "verbose",
+      "wtsh-057": "indirect",
+      "wtsh-058": "terse",
+      "wtsh-059": "terse",
+      "wtsh-060": "indirect"
+    },
+    "provisional": "model-written and model-labelled: every number from this version says so, until a Hindi speaker annotates it through the tool and that version replaces it (question 21)",
+    "source": "experiments/datasets/wts-hinglish/README.md",
+    "style": "the script of the customer's turns: hinglish_roman or hinglish_devanagari; the agent speaks English or romanized Hinglish in both",
+    "texts": "synthetic outbound sales calls in Hinglish (code-mixed Hindi and English in Latin script) and Hindi in Devanagari, written by two model writers in the slice 4.12 build session, from the annotation contract alone, with fictional institutions and people",
+    "written": {
+      "clear_interest": 13,
+      "contradictory": 13,
+      "explicit_rejection": 13,
+      "not_now": 13,
+      "opt_out": 13,
+      "polite_deflection": 13,
+      "thin_reply": 13,
+      "varied_style": 13
+    }
+  },
+  "provisional": true,
+  "rule": "seeded, stratified per scenario: 4 test, 2 val, 4 train of each scenario's 10, its calls sorted by label and style before they are dealt (so a label with few calls in a scenario may miss a split), Devanagari calls spread 2:2:1 over test, train, val",
+  "seed": 20261123,
+  "version": 0
+}

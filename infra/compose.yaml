@@ -1,0 +1,317 @@
+name: intentguard
+
+# One file for the laptop, CI and the test server (ADR-0040). Every variable below has a
+# default, which is what a laptop runs; Coolify deploys this same file (Base Directory /infra) with
+# the server's values (docs/runbooks/test-server.md). Nothing here is mounted from the
+# repository: a Coolify deployment has no checkout at run time, so the Caddyfile, the role
+# scripts and Mailpit's start-up check are built into images. What only a laptop runs lives in
+# an overlay beside this file (compose.e2e.yaml, compose.localstack.yaml,
+# compose.observability.yaml).
+#
+# PUBLIC_URL is the one address the browser uses. With a host that is not this machine the
+# deployment is public, and then the dev-only defaults below are refused at start: the api's
+# and the database roles' (config/settings/prod.py) and Mailpit's open web UI.
+#
+# Database roles (ADR-0038). `intentguard` is the bootstrap superuser and the operator's alone:
+# no service below connects as it, and on a volume this file makes it has no password, so
+# none can. The api and the three workers connect as `intentguard_app` (rows only, refused
+# when it is a superuser or bypasses row security: `check_database_role` runs before each
+# serves); `migrate` alone connects as `intentguard_owner`, which owns the schema. The
+# passwords are dev-only defaults, and infra/postgres/roles.sql sets them.
+x-runtime-database-url: &runtime-database-url postgresql://intentguard_app:${INTENTGUARD_APP_PASSWORD:-intentguard_app}@db:5432/intentguard
+
+# No service holds a secret it does not use (ADR-0040). Coolify writes every variable of the
+# application into one `.env` and adds that file to every service, so on the test server each
+# container would hold each secret, whatever this file gives to whom. Compose ranks a
+# service's `environment` above its `env_file`, so every service names the five secrets the
+# server sets, under the names it sets them by, with a placeholder; the two the database's
+# role script reads by those very names are the one exception (`db`). No process reads one of
+# these names: a service that needs a secret gets it under the name it reads
+# (DJANGO_SECRET_KEY, DATABASE_URL, OWNER_DATABASE_URL, CREDENTIALS_KEYS, MP_UI_AUTH), which
+# this file builds for that service alone and which is never in Coolify's `.env`.
+#
+# The placeholder is a word, never empty and never missing: Coolify fills an empty value in
+# with the variable it stores under that name, and Compose resolves a missing one from the
+# `.env`; either would hand the secret back. On a laptop there is no `env_file`, and the
+# placeholders change nothing. A new service merges this block, and a new secret joins it
+# under a name of its own (infra/withheld_check.py, which CI runs, holds both).
+x-withheld: &withheld
+  COMPOSE_DJANGO_SECRET_KEY: withheld
+  COMPOSE_CREDENTIALS_KEYS: withheld
+  INTENTGUARD_OWNER_PASSWORD: withheld
+  INTENTGUARD_APP_PASSWORD: withheld
+  MAILPIT_UI_AUTH: withheld
+
+x-api-env: &api-env
+  <<: *withheld
+  DJANGO_SETTINGS_MODULE: intentguard.config.settings.prod
+  # Not the dev-only key from .env: production settings refuse that one.
+  DJANGO_SECRET_KEY: ${COMPOSE_DJANGO_SECRET_KEY:-compose-only-secret-key-change-me-0123456789abcdef}
+  # The names the stack itself uses (the healthcheck, the web container, a tunnel to the
+  # published port). The API adds the host of FRONTEND_URL, so the public name is said once.
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,api,caddy
+  # The browser-facing origin: PUBLIC_URL, else localhost on CADDY_PORT, so CSRF checks and
+  # links in emails match it.
+  CSRF_TRUSTED_ORIGINS: ${PUBLIC_URL:-http://localhost:${CADDY_PORT:-8080}}
+  FRONTEND_URL: ${PUBLIC_URL:-http://localhost:${CADDY_PORT:-8080}}
+  LOG_FORMAT: json
+  # true: Caddy serves plain http on localhost. A public deployment sets false, and is
+  # refused at start until it does (Secure cookies, the `__Host-` session cookie).
+  ALLOW_INSECURE_COOKIES: ${ALLOW_INSECURE_COOKIES:-true}
+  # The client's address is the one Caddy worked out and wrote into this header, over
+  # whatever the request carried (infra/docker/Caddyfile). Not a variable: the two files say
+  # the same name, and no deployment has a reason to say another.
+  TRUSTED_CLIENT_IP_HEADER: X-Real-IP
+  EMAIL_HOST: mailpit
+  EMAIL_PORT: "1025"
+  EMAIL_USE_TLS: "false"
+  DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-IntentGuard <no-reply@intentguard.local>}
+  OBJECT_STORAGE: filesystem
+  OBJECT_STORAGE_ROOT: /data/objects
+  MODEL_CACHE_DIR: /data/models
+  WORKER_WARM_SCORERS: ${WORKER_WARM_SCORERS:-}  # empty: every scorer; CI sets baseline
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+  WORKER_SHUTDOWN_TIMEOUT: ${WORKER_SHUTDOWN_TIMEOUT:-30}
+  DISCOVERY_CRON: ${DISCOVERY_CRON:-0 * * * *}
+  # LLM scorers (ADR-0036): the operator's allowlist of endpoints, empty by default (the
+  # feature is off, nothing reachable). The keys that seal provider credentials are
+  # CREDENTIALS_KEYS to Django and COMPOSE_CREDENTIALS_KEYS to this file, and only the two
+  # services that open a credential get them: `api` (a credential's test,
+  # `rotate_credentials`) and `llm-worker`. Not in this shared block: the worker, the
+  # shadow-worker and migrate never call a provider and hold no key.
+  LLM_ALLOWED_HOSTS: ${LLM_ALLOWED_HOSTS:-}
+  # The llm-worker's graceful shutdown; every process reads it: the stalled-job recovery
+  # waits it out for `llm` jobs alone (other jobs keep their minute), and no worker prunes
+  # another before it has passed.
+  LLM_WORKER_SHUTDOWN_TIMEOUT: ${LLM_WORKER_SHUTDOWN_TIMEOUT:-120}
+  # The guard set (ADR-0037) a communication ingested now is settled with: ingest reads it, and
+  # writes the name on the communication, which every worker then uses (not its own setting).
+  # It is in every service's block anyway, one value, so no process reads another. `v2` adds
+  # the Hindi rules and stays off until a Hindi speaker has reviewed its lists: switching it on
+  # is the product owner's decision (docs/runbooks/guard-sets.md).
+  GUARD_SET: ${GUARD_SET:-v1}
+  # Traces, and the worker's metrics, to the observability overlay's Grafana (slice 3.4).
+  OTEL_ENABLED: ${OTEL_ENABLED:-false}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${COMPOSE_OTEL_ENDPOINT:-http://otel-lgtm:4318}
+  OTEL_SERVICE_NAME: intentguard-api
+
+services:
+  db:
+    # postgres:18 with the role scripts inside (infra/docker/postgres.Dockerfile).
+    image: intentguard-postgres
+    build:
+      context: ..
+      dockerfile: infra/docker/postgres.Dockerfile
+    # Postgres logs a failed statement's DETAIL (the conflicting key or the whole row)
+    # and STATEMENT (the SQL with its values, a transcript among them), and a unique
+    # violation is a routine race here. These two keep only the ERROR line, which names
+    # the constraint (ADR-0015). Starting with "postgres", the command still gets the
+    # entrypoint's first-run initialisation of an empty volume.
+    command: ["postgres", "-c", "log_error_verbosity=terse", "-c", "log_min_error_statement=panic"]
+    environment:
+      <<: *withheld
+      # No POSTGRES_PASSWORD: the superuser has none. The image's entrypoint makes a random
+      # one to initialise a volume with, and the init script takes it away before the server
+      # listens on the network (infra/docker/postgres-entrypoint.sh, infra/postgres/initdb.sql).
+      # The superuser is reached through the socket.
+      POSTGRES_USER: intentguard
+      POSTGRES_DB: intentguard
+      # The two roles' passwords, read by infra/postgres/roles.sql (psql's \getenv): when a new
+      # volume is first created, and whenever `just db-roles` runs. The one service that reads
+      # a secret under the name the server sets it by, so these two are its own, over the
+      # placeholders merged above.
+      INTENTGUARD_OWNER_PASSWORD: ${INTENTGUARD_OWNER_PASSWORD:-intentguard_owner}
+      INTENTGUARD_APP_PASSWORD: ${INTENTGUARD_APP_PASSWORD:-intentguard_app}
+    # The host's loopback only, as LocalStack's mapping: nothing outside this machine reaches
+    # a database whose roles have dev-only passwords.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: the server that runs the init scripts of a new volume listens on the socket
+      # alone, and a socket check would call the database healthy before it is.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U intentguard -d intentguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Every mail the stack sends stops here: nothing is delivered. SMTP (1025) is reachable on
+  # the stack's network alone; the web UI and its API (8025) are published on the host's
+  # loopback, and on the test server get a domain or a tunnel route of their own.
+  mailpit:
+    # axllent/mailpit behind a start-up check (infra/docker/mailpit-entrypoint.sh): with a
+    # public PUBLIC_URL it does not start without MAILPIT_UI_AUTH.
+    image: intentguard-mailpit
+    build:
+      context: ..
+      dockerfile: infra/docker/mailpit.Dockerfile
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${MAILPIT_PORT:-8025}:8025"
+    environment:
+      <<: *withheld
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      # Basic auth for the web UI and its API, as `user:password`. Empty: none, as a mail
+      # catcher on a laptop has it.
+      MP_UI_AUTH: ${MAILPIT_UI_AUTH:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+
+  # The API image is built here, once, and the api and the three workers run the same one.
+  migrate:
+    image: intentguard-api
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    environment:
+      <<: *api-env
+      # The one service that changes the schema: it connects as the owner, and holds no runtime
+      # URL. A runtime process refuses the owner's opposite, a superuser, not the owner.
+      DATABASE_ROLE: owner
+      OWNER_DATABASE_URL: postgresql://intentguard_owner:${INTENTGUARD_OWNER_PASSWORD:-intentguard_owner}@db:5432/intentguard
+    command: ["python", "manage.py", "migrate", "--no-input"]
+    # Runs once and stops. Said out loud for Coolify, which gives a service without the key
+    # `unless-stopped` (migrations again and again) and counts one that says "no" out of the
+    # application's health; Compose's own default is this.
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: intentguard-api
+    environment:
+      <<: *api-env
+      DATABASE_URL: *runtime-database-url
+      CREDENTIALS_KEYS: ${COMPOSE_CREDENTIALS_KEYS:-}  # seals a new credential; opens one for its test
+    # No access log: its lines carry the query string (a customer search's phone or email).
+    # Open event streams (batch progress) get 5 seconds when the API stops. The role check
+    # runs first (ADR-0038): a superuser or BYPASSRLS connection stops the container, and `exec`
+    # leaves uvicorn as PID 1, so it still gets SIGTERM.
+    command: ["sh", "-c", "python manage.py check_database_role && exec uvicorn intentguard.config.asgi:application --host 0.0.0.0 --port 8000 --no-access-log --timeout-graceful-shutdown 5"]
+    restart: unless-stopped
+    volumes:
+      - objects:/data/objects
+      # Read-only: nothing in the API process loads, fetches or caches a model (ADR-0006,
+      # ADR-0030); the worker owns the cache.
+      - models:/data/models:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      # Healthy, not merely started: a Mailpit that refused to start (a public deployment
+      # without MAILPIT_UI_AUTH) stops the deployment here.
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/v1/health').status == 200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    image: intentguard-api
+    environment:
+      <<: *api-env
+      DATABASE_URL: *runtime-database-url
+      OTEL_SERVICE_NAME: intentguard-worker
+    # Every queue but `shadow`: shadow jobs run in the worker below (ADR-0032).
+    command: ["python", "manage.py", "scoring_worker"]
+    # A stopping worker lets running jobs finish for WORKER_SHUTDOWN_TIMEOUT seconds;
+    # Docker waits a little longer before it kills it (ADR-0026).
+    stop_grace_period: 45s
+    restart: unless-stopped
+    volumes:
+      - objects:/data/objects
+      - models:/data/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Shadow scoring (ADR-0032) in a worker of its own, one job at a time: a candidate that
+  # hangs, crashes its process or loads a large model never takes a slot, a lock or memory
+  # from what decides. Same image; it fetches candidates' bundles into the shared cache.
+  shadow-worker:
+    image: intentguard-api
+    environment:
+      <<: *api-env
+      DATABASE_URL: *runtime-database-url
+      OTEL_SERVICE_NAME: intentguard-shadow-worker
+      # Only the default model warms here: a shadowed built-in loads when a job needs it.
+      WORKER_WARM_SCORERS: baseline
+    command: ["python", "manage.py", "scoring_worker", "--queues", "shadow", "--concurrency", "1"]
+    stop_grace_period: 45s
+    restart: unless-stopped
+    volumes:
+      - objects:/data/objects
+      - models:/data/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Remote (LLM) model versions' jobs that call a provider (ADR-0036): the only worker that
+  # does so on a job, and with the api (a credential's test) the only service that holds
+  # CREDENTIALS_KEYS. A slow provider holds one of its slots for the call's budget (90 s)
+  # at most, never a decision's slot or the shadow worker's; a stop (an opt-out) or a bare
+  # reply, decided by the guards with no call, is never queued here. It lets a running call
+  # finish for LLM_WORKER_SHUTDOWN_TIMEOUT when stopped, so a deploy never pays for a call
+  # twice.
+  llm-worker:
+    image: intentguard-api
+    environment:
+      <<: *api-env
+      DATABASE_URL: *runtime-database-url
+      CREDENTIALS_KEYS: ${COMPOSE_CREDENTIALS_KEYS:-}  # opens the credential of each call it makes
+      OTEL_SERVICE_NAME: intentguard-llm-worker
+      WORKER_WARM_SCORERS: baseline  # guards and identities only: it loads no model
+      WORKER_SHUTDOWN_TIMEOUT: ${LLM_WORKER_SHUTDOWN_TIMEOUT:-120}
+    command: ["python", "manage.py", "scoring_worker", "--queues", "llm", "--concurrency", "4"]
+    stop_grace_period: 150s
+    restart: unless-stopped
+    volumes:
+      - objects:/data/objects
+      - models:/data/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    image: intentguard-web
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+    environment:
+      <<: *withheld
+      API_INTERNAL_URL: http://api:8000
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+
+  caddy:
+    # caddy:2 with the Caddyfile inside (infra/docker/caddy.Dockerfile).
+    image: intentguard-caddy
+    build:
+      context: ..
+      dockerfile: infra/docker/caddy.Dockerfile
+    # The host's loopback unless BIND_ADDRESS says otherwise (0.0.0.0 to open the stack to
+    # your own network). On the test server nothing but Coolify's Traefik, an SSH tunnel and
+    # cloudflared reaches this port.
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${CADDY_PORT:-8080}:80"
+    environment:
+      <<: *withheld
+      # Which header names the client: `proxy` (X-Forwarded-For from our own proxies) or
+      # `cloudflare` (CF-Connecting-IP, once the tunnel is the one way in).
+      TRUSTED_EDGE: ${TRUSTED_EDGE:-proxy}
+      # Who the admin answers, besides never a request a proxy passed on for a private
+      # address: Caddy address ranges, space separated (keep `private_ranges` in the list for
+      # the SSH tunnel).
+      ADMIN_ALLOWED_CIDRS: ${ADMIN_ALLOWED_CIDRS:-private_ranges}
+    depends_on:
+      - api
+      - web
+
+volumes:
+  pgdata:
+  objects:
+  models:

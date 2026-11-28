@@ -1,0 +1,28 @@
+# H1 (experiments/h1/README.md): TF-IDF and a logistic regression trained on the
+# train split of wts-calls v0 (provisional); one configuration, the rung's defaults, no search.
+#
+#     just train experiments/h1/train-calls-tfidf.toml --probe        # selection run on val
+#     just train experiments/h1/train-calls-tfidf.toml --register     # the project's candidate
+
+name = "h1-train-calls-tfidf"
+kind = "train"
+description = "H1: tfidf trained on wts-calls v0 train"
+seed = 0
+
+[dataset]
+name = "wts-calls"
+version = 0
+path = "experiments/datasets/wts-calls/v0"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[model]
+name = "h1-calls-tfidf"
+version = "v1"
+
+[train]
+rung = "tfidf"
+seed = 0

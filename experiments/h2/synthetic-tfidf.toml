@@ -1,0 +1,37 @@
+# H2 (experiments/h2/README.md): thresholds for h1-synthetic-tfidf v1 on wts-synthetic v1, chosen
+# on val from the rows of its H1 val run (source_run) by expected loss and by accuracy,
+# per cost ratio (two-way) and per review cost (three-way), on its calibrated scores; then
+# frozen and scored on test as a final run (selected_by). The settings are pinned here.
+#
+#     cd apps/api && uv run manage.py run_experiment experiments/h2/synthetic-tfidf.toml --final
+
+name = "h2-synthetic-tfidf"
+kind = "threshold"
+description = "H2: cost-chosen and accuracy-chosen thresholds for h1-synthetic-tfidf v1 on wts-synthetic v1"
+seed = 0
+
+[dataset]
+name = "wts-synthetic"
+version = 1
+path = "datasets/synthetic"
+
+[policy]
+threshold = 0.5
+review_low = 0.4
+review_high = 0.6
+
+[thresholds]
+cost_ratios = [1.0, 2.0, 5.0, 10.0]
+review_costs = [0.1, 0.2, 0.5]
+objectives = ["expected_loss", "accuracy"]
+
+[[runs]]
+model = "h1-synthetic-tfidf"
+version = "v1"
+split = "val"
+source_run = "01a20136-24fe-776b-8f52-00178e8ec1e5"
+
+[[runs]]
+model = "h1-synthetic-tfidf"
+version = "v1"
+split = "test"

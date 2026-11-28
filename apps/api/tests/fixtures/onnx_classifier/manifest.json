@@ -1,0 +1,9 @@
+{
+  "base_model": "fixture/tiny-bert",
+  "config": {
+    "builder": "tests/fixtures/onnx_classifier/build.py",
+    "seed": 7
+  },
+  "family": "onnx_classifier",
+  "format": "intentguard.bundle/1"
+}

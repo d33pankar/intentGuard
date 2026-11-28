@@ -1,0 +1,95 @@
+{
+  "experiment": "reads",
+  "configuration": {
+    "machine": {
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "cpu": "Apple M4",
+      "cores": 10,
+      "memory_bytes": 17179869184
+    },
+    "docker": {
+      "server": "29.7.2",
+      "vm_cpus": "10",
+      "vm_memory_bytes": "8319504384"
+    },
+    "images": {
+      "api": "sha256:9b4aac4cdea481d522dc58099311ba268b93e7d69277ee1ff753bfbc95d6b454",
+      "worker": "sha256:b3691cd9bcb218664c6849c27f7cd1586f8e42b1ca5e2130dd927a53f556d7ac",
+      "web": "sha256:7da87c76d00c06e6e03336590b1c582bf32508bdbe44120a4871c4cd300281c9"
+    },
+    "commit": "92f398579370869098e8a62d6c702730754a668d",
+    "uncommitted_changes": false,
+    "worker_concurrency": "4",
+    "worker_cpu_limit": "none (the Docker VM's CPUs)",
+    "telemetry": "true",
+    "worker_replicas": 1,
+    "model": "baseline",
+    "database": "postgres:18 in Compose"
+  },
+  "results": {
+    "rate_per_second": 50.0,
+    "seconds": 60.0,
+    "requests": 3000,
+    "callers": 13,
+    "statuses": {
+      "200": 3000
+    },
+    "transport_errors": 0,
+    "latency_ms": {
+      "count": 3000,
+      "p50": 18.95,
+      "p90": 41.68,
+      "p95": 47.72,
+      "p99": 99.03,
+      "max": 173.35,
+      "mean": 25.73
+    },
+    "latency_ms_by_endpoint": {
+      "/api/v1/batches": {
+        "count": 600,
+        "p50": 10.02,
+        "p90": 17.8,
+        "p95": 27.98,
+        "p99": 85.55,
+        "max": 147.43,
+        "mean": 13.7
+      },
+      "/api/v1/communications?limit=50": {
+        "count": 600,
+        "p50": 12.2,
+        "p90": 15.81,
+        "p95": 21.81,
+        "p99": 97.69,
+        "max": 126.6,
+        "mean": 14.77
+      },
+      "/api/v1/dashboard/summary": {
+        "count": 600,
+        "p50": 33.01,
+        "p90": 41.53,
+        "p95": 49.33,
+        "p99": 109.72,
+        "max": 173.35,
+        "mean": 36.1
+      },
+      "/api/v1/customer-status?limit=50": {
+        "count": 600,
+        "p50": 39.86,
+        "p90": 48.54,
+        "p95": 57.33,
+        "p99": 108.2,
+        "max": 160.2,
+        "mean": 43.19
+      },
+      "/api/v1/decisions?limit=50": {
+        "count": 600,
+        "p50": 18.15,
+        "p90": 22.72,
+        "p95": 32.62,
+        "p99": 88.25,
+        "max": 167.53,
+        "mean": 20.88
+      }
+    }
+  }
+}
